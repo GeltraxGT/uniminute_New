@@ -43,7 +43,25 @@ mock data. Keep the two separate unless you say to merge them.
 - `specs/` — specs for new work (spec + DESIGN.md copied in, code not copied)
 - `assets/` — reference images / design assets
 
+## Homepage — built 2026-12-06
+
+Fresh Flutter scaffold from scratch in `apps/uniminute/` (not a copy
+of the App_UIs screens). Home screen only, inspired frame-by-frame
+by the Blinkit video the user sent — full analysis in
+`docs/ANIMATION_ANALYSIS.md`.
+
+- Typing search bar (hints cycle per season), rotating Travel Deals
+  card (Power Bank / Luggage Scale / Laptop Backpack / Wipes),
+  full theme morph on tab tap: All (light sky) → Christmas (dark
+  green + gold, swaying ornaments) → Winter (icy blue, falling snow).
+- Category grids + product rails per season: plum cakes at Christmas,
+  hot cocoa in Winter. 4 generated product photos, 640 px, ~123 KB
+  total (`assets/images/`).
+- **Lag-free, no video:** every animation is code (timers, tweens,
+  one 24-flake CustomPainter). No Lottie, no network images, no new
+  dependencies. Verified: `flutter analyze` clean, `flutter test`
+  6/6 green, `flutter build web` OK.
+
 ## Open question
 
-What goes in here first — a fresh Flutter scaffold from scratch, or a
-copy of the existing App_UIs screens 1–3 as the starting point?
+Next screen after Home — Stores list, or Product detail?
