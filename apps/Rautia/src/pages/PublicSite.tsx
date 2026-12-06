@@ -74,9 +74,9 @@ export default function PublicSite() {
 
   return (
     <>
-      <header className="topbar">
+      <header className="topbar glass-nav">
         <div className="wrap topbar-inner">
-          <a className="wordmark" href="#/">Rautia<span>.</span></a>
+          <a className="wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Rautia<span>.</span></a>
           <button
             className="menu-btn"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -86,13 +86,12 @@ export default function PublicSite() {
             {menuOpen ? 'Close' : 'Menu'}
           </button>
           <nav className={`nav${menuOpen ? ' open' : ''}`} aria-label="Sections">
-            <a href="#history" onClick={() => setMenuOpen(false)}>History</a>
-            <a href="#lives" onClick={() => setMenuOpen(false)}>Lives</a>
-            <a href="#beliefs" onClick={() => setMenuOpen(false)}>Beliefs</a>
-            <a href="#needs" onClick={() => setMenuOpen(false)}>Needs</a>
-            <a href="#meetings" onClick={() => setMenuOpen(false)}>Meetings</a>
-            <a href="#gallery" onClick={() => setMenuOpen(false)}>Gallery</a>
-            <a className="admin-link" href="#/admin">Admin</a>
+            <a className="glass-pill" href="#history" onClick={() => setMenuOpen(false)}>History</a>
+            <a className="glass-pill" href="#lives" onClick={() => setMenuOpen(false)}>Lives</a>
+            <a className="glass-pill" href="#beliefs" onClick={() => setMenuOpen(false)}>Beliefs</a>
+            <a className="glass-pill" href="#needs" onClick={() => setMenuOpen(false)}>Needs</a>
+            <a className="glass-pill" href="#meetings" onClick={() => setMenuOpen(false)}>Meetings</a>
+            <a className="glass-pill" href="#gallery" onClick={() => setMenuOpen(false)}>Gallery</a>
           </nav>
         </div>
       </header>
@@ -101,7 +100,7 @@ export default function PublicSite() {
         <section className="hero">
           <div className="wrap">
             <div className="hero-grid">
-              <div>
+              <div className="glass-panel hero-copy">
                 <hr className="hero-rule" />
                 <h1>The Rautia people</h1>
                 <p className="standfirst">
@@ -113,7 +112,7 @@ export default function PublicSite() {
                   <a className="btn btn-primary" href="#history">
                     Read their story <IconArrow size={16} />
                   </a>
-                  <a className="btn btn-ghost" href="#meetings">
+                  <a className="btn glass-btn" href="#meetings">
                     <IconCalendar size={16} /> Next meeting
                   </a>
                 </div>
@@ -128,7 +127,7 @@ export default function PublicSite() {
         </section>
 
         <div className="facts">
-          <div className="wrap facts-grid">
+          <div className="wrap facts-grid glass-panel">
             {FACTS.map((f) => (
               <div className="fact" key={f.label}>
                 <div className="k">{f.label}</div>
@@ -142,29 +141,33 @@ export default function PublicSite() {
           <section className="section" id={s.id} key={s.id}>
             <div className="wrap">
               <Reveal>
-                <div className="section-head">
-                  <h2>{s.title}</h2>
-                  <span className="index">{String(i + 1).padStart(2, '0')}</span>
+                <div className="glass-panel section-panel">
+                  <div className="section-head">
+                    <h2>{s.title}</h2>
+                    <span className="index">{String(i + 1).padStart(2, '0')}</span>
+                  </div>
+                  <p className="lead">{s.lead}</p>
+                  {s.paragraphs.map((p, j) => (
+                    <p key={j}>{p}</p>
+                  ))}
                 </div>
-                <p className="lead">{s.lead}</p>
-                {s.paragraphs.map((p, j) => (
-                  <p key={j}>{p}</p>
-                ))}
               </Reveal>
               {s.id === 'beliefs' && (
                 <Reveal delay={80}>
-                  <div className="festival-list">
-                    {FESTIVALS.map((f) => (
-                      <div className="festival-row" key={f.name}>
-                        <h3>{f.name}</h3>
-                        <p>{f.note}</p>
-                      </div>
-                    ))}
+                  <div className="glass-panel festival-panel">
+                    <div className="festival-list">
+                      {FESTIVALS.map((f) => (
+                        <div className="festival-row" key={f.name}>
+                          <h3>{f.name}</h3>
+                          <p>{f.note}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <figure className="festival-figure">
+                      <img src="/images/diwali.jpg" alt="Illustration of clay oil lamps glowing at dusk for Diwali" />
+                      <figcaption>Diwali, the festival of lights — illustration</figcaption>
+                    </figure>
                   </div>
-                  <figure className="festival-figure">
-                    <img src="/images/diwali.jpg" alt="Illustration of clay oil lamps glowing at dusk for Diwali" />
-                    <figcaption>Diwali, the festival of lights — illustration</figcaption>
-                  </figure>
                 </Reveal>
               )}
             </div>
@@ -174,15 +177,17 @@ export default function PublicSite() {
         <section className="section" id="prayer">
           <div className="wrap">
             <Reveal>
-              <div className="section-head">
-                <h2>Prayer Points</h2>
-                <span className="index">05</span>
+              <div className="glass-panel prayer-panel">
+                <div className="section-head">
+                  <h2>Prayer Points</h2>
+                  <span className="index">05</span>
+                </div>
+                <ul className="prayer-list">
+                  {PRAYER_POINTS.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
               </div>
-              <ul className="prayer-list">
-                {PRAYER_POINTS.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
             </Reveal>
           </div>
         </section>
@@ -190,12 +195,13 @@ export default function PublicSite() {
         <section className="section" id="meetings">
           <div className="wrap">
             <Reveal>
-              <div className="section-head">
-                <h2>Meetings</h2>
-                <span className="index">06</span>
-              </div>
+              <div className="glass-panel section-panel">
+                <div className="section-head">
+                  <h2>Meetings</h2>
+                  <span className="index">06</span>
+                </div>
               {next ? (
-                <div className="meeting-feature">
+                <div className="meeting-feature glass-panel-strong">
                   <span className="badge badge-next">Next meeting</span>
                   <h3>{next.title}</h3>
                   <div className="date-line">
@@ -218,7 +224,7 @@ export default function PublicSite() {
                 <div className="empty-state">No meeting is scheduled yet. Check back soon.</div>
               )}
               {past.length > 0 && (
-                <div className="past-list">
+                <div className="past-list glass-panel">
                   {past.map((m) => (
                     <article className="past-row" key={m.id}>
                       <span className="date">{fmtDate(m.date)}</span>
@@ -231,6 +237,7 @@ export default function PublicSite() {
                   ))}
                 </div>
               )}
+              </div>
             </Reveal>
           </div>
         </section>
@@ -238,16 +245,17 @@ export default function PublicSite() {
         <section className="section" id="gallery">
           <div className="wrap">
             <Reveal>
-              <div className="section-head">
-                <h2>Gallery</h2>
-                <span className="index">07</span>
-              </div>
+              <div className="glass-panel section-panel">
+                <div className="section-head">
+                  <h2>Gallery</h2>
+                  <span className="index">07</span>
+                </div>
               <div className="gallery">
-                {media.length === 0 && (
-                  <div className="empty">No photos or videos yet. The admin adds them after each meeting.</div>
-                )}
-                {media.map((m) => (
-                  <figure key={m.id}>
+                  {media.length === 0 && (
+                    <div className="empty">No photos or videos yet. New ones appear here after each meeting.</div>
+                  )}
+                  {media.map((m) => (
+                    <figure className="glass-panel" key={m.id}>
                     {m.kind === 'video' ? (
                       <video src={m.url} controls preload="metadata" />
                     ) : (
@@ -256,6 +264,7 @@ export default function PublicSite() {
                     <figcaption>{m.caption}</figcaption>
                   </figure>
                 ))}
+              </div>
               </div>
             </Reveal>
           </div>
@@ -266,17 +275,15 @@ export default function PublicSite() {
         <div className="wrap">
           <div className="footer-grid">
             <div>
-              <a className="wordmark" href="#/">Rautia<span>.</span></a>
+              <a className="wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Rautia<span>.</span></a>
               <p style={{ marginTop: 12 }}>
                 A small site about the Rautia people — their history, their
                 lives, their beliefs, and what they need. Meetings and photos
-                are kept up to date by the community admin.
+                are kept up to date after each gathering.
               </p>
             </div>
             <div>
               <p>
-                <a href="#/admin">Admin portal</a>
-                <br />
                 <a href="#meetings">Next meeting</a>
                 <br />
                 <a href="#prayer">Prayer points</a>

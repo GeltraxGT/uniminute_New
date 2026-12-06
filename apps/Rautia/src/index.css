@@ -1,7 +1,10 @@
 /* Rautia — tokens and layout.
-   Impeccable craft floor applied: no eyebrow kickers, no identical card
-   grids, no gradient text, no glass, no hard offset shadows, no emoji
-   icons (drawn SVG only), strict type steps, contrast-first. */
+   Apple Liquid Glass redesign of the public site (Builder 1): warm paper
+   ground, frosted glass functional layer (top bar, pills, panels), deep
+   green glass for the next-meeting callout. Impeccable craft floor
+   applied where it does not conflict with the glass brief: no eyebrow
+   kickers, no identical card grids, no gradient text, drawn SVG only,
+   strict type steps, contrast-first. */
 
 :root {
   --paper: #f7f3ea;
@@ -24,6 +27,16 @@
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---- shared glass tokens (Builder 1 + Builder 2) ---- */
+  --glass-bg: color-mix(in srgb, #fffdf7 62%, transparent);
+  --glass-bg-strong: color-mix(in srgb, #fffdf7 80%, transparent);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-edge: rgba(30, 26, 20, 0.10);
+  --glass-blur: blur(18px) saturate(1.4);
+  --glass-shadow: 0 8px 32px rgba(30, 26, 20, 0.10);
+  --glass-shadow-sm: 0 2px 12px rgba(30, 26, 20, 0.08);
+  --glass-radius: 20px;
 }
 
 * { box-sizing: border-box; }
@@ -61,21 +74,72 @@ img, video { display: block; max-width: 100%; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 .measure { max-width: 68ch; }
 
+/* ---------- shared glass system (Builder 1 + Builder 2) ----------
+   Functional layer only: bars, pills, buttons and the panels that float
+   over the warm paper ground. Body copy sits on glass-bg / glass-bg-strong
+   so text contrast stays ≥4.5:1; the paper still shows through. */
+.glass-panel {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow);
+  border-radius: var(--glass-radius);
+}
+.glass-panel-strong {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow);
+  border-radius: var(--glass-radius);
+}
+.glass-btn {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow-sm);
+  color: var(--ink);
+  border-radius: 999px;
+}
+.glass-btn:hover { background: color-mix(in srgb, #fffdf7 92%, transparent); }
+.glass-btn:active { transform: scale(0.97); }
+.glass-pill {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow-sm);
+  border-radius: 999px;
+}
+.glass-nav {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow-sm);
+}
+
 /* ---------- top bar ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 20;
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 1px 0 var(--glass-edge), var(--glass-shadow-sm);
 }
 .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
 .wordmark { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
 .wordmark span { color: var(--terra); }
-.nav { display: flex; gap: 4px; align-items: center; }
-.nav a { color: var(--text); text-decoration: none; font-size: 0.92rem; padding: 8px 11px; border-radius: 999px; }
-.nav a:hover { background: var(--paper-deep); color: var(--ink); }
+.nav { display: flex; gap: 6px; align-items: center; }
+.nav a { color: var(--text); text-decoration: none; font-size: 0.92rem; padding: 10px 14px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; transition: background 160ms ease, color 160ms ease; }
+.nav a:hover { background: var(--glass-bg-strong); color: var(--ink); }
 .nav a.admin-link { color: var(--green); font-weight: 600; }
-.menu-btn { display: none; background: none; border: 1px solid var(--line-strong); border-radius: 10px; padding: 7px 10px; color: var(--ink); }
+.menu-btn { display: none; background: var(--glass-bg-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); box-shadow: 0 0 0 1px var(--glass-edge); border-radius: 999px; padding: 10px 16px; min-height: 44px; color: var(--ink); font-weight: 600; }
+.menu-btn:active { transform: scale(0.97); }
 
 /* ---------- buttons ---------- */
 .btn {
@@ -97,43 +161,71 @@ img, video { display: block; max-width: 100%; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* ---------- hero ---------- */
-.hero { padding: 64px 0 40px; }
+.hero { padding: 64px 0 40px; position: relative; overflow: hidden; }
+/* Soft warm wash for the glass to refract against; paper still shows through. */
+.hero::before {
+  content: ""; position: absolute; inset: -120px -10% auto; height: 560px; z-index: 0;
+  background:
+    radial-gradient(420px 300px at 18% 30%, rgba(180, 85, 45, 0.14), transparent 70%),
+    radial-gradient(480px 340px at 82% 20%, rgba(185, 143, 46, 0.16), transparent 70%),
+    radial-gradient(460px 320px at 60% 85%, rgba(46, 75, 58, 0.12), transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+.hero .wrap { position: relative; z-index: 1; }
 .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+.hero-copy { padding: 32px 32px 30px; }
 .hero h1 { margin: 18px 0 16px; text-wrap: balance; }
 .hero .standfirst { font-size: 1.15rem; line-height: 1.6; color: var(--text); max-width: 56ch; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 .hero-rule { width: 56px; height: 3px; background: var(--terra); border: 0; margin: 0; }
-.hero-media { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+.hero-media { position: relative; border-radius: var(--glass-radius); overflow: hidden; border: 1px solid var(--glass-border); box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow); }
 .hero-media img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
-.hero-media figcaption { background: var(--paper-raised); padding: 10px 14px; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); }
+.hero-media figcaption {
+  position: absolute; left: 12px; right: 12px; bottom: 12px;
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow-sm);
+  border-radius: 999px; padding: 9px 16px;
+  font-size: 0.85rem; color: var(--text);
+}
 
-/* next-meeting callout inside the hero */
+/* next-meeting callout inside the hero — deep green glass */
 .next-callout {
   margin-top: 36px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap;
-  background: var(--green); color: #f2ede0; border-radius: var(--radius); padding: 20px 24px;
+  background: color-mix(in srgb, var(--green) 88%, transparent);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 0 0 1px rgba(30, 26, 20, 0.12), var(--glass-shadow);
+  color: #f2ede0; border-radius: var(--glass-radius); padding: 20px 24px;
 }
 .next-callout .label { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-soft); font-weight: 700; }
-.next-callout .when { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; margin-top: 2px; }
+.next-callout .when { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; margin-top: 2px; color: #fdfbf3; }
 .next-callout .meta { font-size: 0.92rem; color: #d8d2c2; }
 .next-callout .countdown { margin-left: auto; display: flex; gap: 18px; }
 .next-callout .cd { text-align: center; }
-.next-callout .cd b { display: block; font-family: var(--font-display); font-size: 1.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
-.next-callout .cd span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #c9c2ae; }
+.next-callout .cd b { display: block; font-family: var(--font-display); font-size: 1.6rem; line-height: 1; font-variant-numeric: tabular-nums; color: #fdfbf3; }
+.next-callout .cd span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-soft); }
 
 /* ---------- facts strip ---------- */
-.facts { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper-deep); }
-.facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
-.fact { padding: 22px 20px 22px 0; border-right: 1px solid var(--line); margin-right: 20px; }
-.fact:last-child { border-right: 0; margin-right: 0; }
+/* One continuous glass panel with hairline dividers between the facts —
+   not four identical tiles (craft-floor identical-card-grid ban). */
+.facts { padding: 20px 0; }
+.facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 0; }
+.fact { padding: 20px 20px 18px; }
+.fact + .fact { border-left: 1px solid var(--line); }
 .fact .k { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .fact .v { font-family: var(--font-display); font-size: 1.08rem; color: var(--ink); margin-top: 4px; line-height: 1.35; }
 
 /* ---------- story sections ---------- */
-.section { padding: 72px 0; }
-.section + .section { border-top: 1px solid var(--line); }
+.section { padding: 56px 0; scroll-margin-top: 76px; }
+.section-panel { padding: 36px 36px 32px; }
 .section-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 20px; }
 .section-head h2 { flex: 1; text-wrap: balance; }
-.section-head .index { font-family: var(--font-display); font-size: 0.95rem; color: var(--gold); font-weight: 600; white-space: nowrap; }
+.section-head .index { font-family: var(--font-display); font-size: 0.95rem; color: #8a6d1f; font-weight: 600; white-space: nowrap; }
 .section .lead { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.45; color: var(--ink); margin-bottom: 18px; }
 .section p { max-width: 68ch; }
 
@@ -142,17 +234,30 @@ img, video { display: block; max-width: 100%; }
 .festival-row { display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .festival-row h3 { font-size: 1.15rem; }
 .festival-row p { color: var(--muted); margin: 0; }
-.festival-figure { margin-top: 28px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+.festival-panel { padding: 28px 28px 24px; margin-top: 28px; }
+.festival-panel .festival-list { margin-top: 0; }
+.festival-panel .festival-figure { margin-top: 24px; }
+.festival-figure { position: relative; margin: 0; border-radius: var(--glass-radius); overflow: hidden; border: 1px solid var(--glass-border); box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow-sm); }
 .festival-figure img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; }
-.festival-figure figcaption { background: var(--paper-raised); padding: 10px 14px; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); }
+.festival-figure figcaption {
+  position: absolute; left: 12px; right: 12px; bottom: 12px;
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow-sm);
+  border-radius: 999px; padding: 9px 16px;
+  font-size: 0.85rem; color: var(--text);
+}
 
 /* prayer points */
-.prayer-list { margin: 24px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.prayer-panel { padding: 28px 36px 32px; }
+.prayer-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .prayer-list li { padding: 18px 0 18px 28px; border-bottom: 1px solid var(--line); position: relative; font-size: 1.08rem; line-height: 1.6; color: var(--ink); max-width: 68ch; }
 .prayer-list li::before { content: ""; position: absolute; left: 0; top: 30px; width: 12px; height: 12px; background: var(--gold); border-radius: 50%; }
 
 /* ---------- meetings (public) ---------- */
-.meeting-feature { background: var(--paper-raised); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+.meeting-feature { padding: 28px; }
 .meeting-feature h3 { font-size: 1.5rem; margin: 6px 0 8px; }
 .meeting-feature .date-line { display: flex; gap: 18px; flex-wrap: wrap; color: var(--muted); font-size: 0.95rem; }
 .meeting-feature .date-line b { color: var(--ink); font-weight: 600; }
@@ -160,25 +265,27 @@ img, video { display: block; max-width: 100%; }
 .topics li { padding: 8px 0 8px 24px; position: relative; border-top: 1px solid var(--line); }
 .topics li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; background: var(--terra); border-radius: 2px; }
 .topics-head { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-top: 20px; }
-.past-list { margin-top: 32px; }
+.past-list { margin-top: 20px; padding: 8px 28px 12px; }
 .past-row { display: grid; grid-template-columns: 150px 1fr auto; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.past-row:last-child { border-bottom: 0; }
 .past-row .date { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.95rem; }
 .past-row h3 { font-size: 1.15rem; }
 .past-row p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
-.past-row .tag { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); border: 1px solid var(--green); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.past-row .tag { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); border: 1px solid var(--glass-border); background: var(--glass-bg-strong); box-shadow: 0 0 0 1px var(--glass-edge); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
 
 /* ---------- gallery ---------- */
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.gallery figure { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper-raised); }
-.gallery img, .gallery video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.gallery figcaption { padding: 12px 14px; font-size: 0.9rem; color: var(--muted); }
-.gallery .empty { grid-column: 1 / -1; padding: 36px; text-align: center; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+.gallery figure { margin: 0; overflow: hidden; }
+.gallery img, .gallery video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--glass-radius) var(--glass-radius) 0 0; }
+.gallery figcaption { padding: 12px 16px 14px; font-size: 0.9rem; color: var(--text); }
+.gallery .empty { grid-column: 1 / -1; padding: 36px; text-align: center; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: var(--glass-radius); }
 
 /* ---------- footer ---------- */
 .footer { border-top: 1px solid var(--line); background: var(--paper-deep); padding: 44px 0 32px; margin-top: 24px; }
 .footer-grid { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
 .footer p { font-size: 0.92rem; color: var(--muted); max-width: 52ch; }
-.footer .note { font-size: 0.85rem; color: var(--faint); margin-top: 24px; }
+.footer p a { color: var(--terra-deep); }
+.footer .note { font-size: 0.85rem; color: var(--muted); margin-top: 24px; }
 
 /* ---------- reveal motion (one authored moment) ---------- */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out); }
@@ -229,8 +336,9 @@ img, video { display: block; max-width: 100%; }
 .media-cell { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper-raised); }
 .media-cell img, .media-cell video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .media-cell .cap { padding: 10px 12px; font-size: 0.88rem; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
-.media-cell .cap span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.media-cell .cap button { background: none; border: 0; color: #8a3a28; font-weight: 600; font-size: 0.85rem; padding: 4px; }
+.media-cell .cap > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.media-cell .badge { flex-shrink: 0; }
+.media-cell .cap button { background: none; border: 0; color: #8a3a28; font-weight: 600; font-size: 0.85rem; min-height: 44px; padding: 10px 14px; }
 .lock { max-width: 420px; margin: 96px auto; text-align: center; }
 .lock h1 { font-size: 2rem; margin-bottom: 8px; }
 .lock p { color: var(--muted); }
@@ -244,33 +352,296 @@ img, video { display: block; max-width: 100%; }
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; gap: 28px; }
   .hero { padding: 44px 0 28px; }
+  .hero-copy { padding: 24px 22px; }
   .facts-grid { grid-template-columns: 1fr 1fr; }
-  .fact:nth-child(2) { border-right: 0; margin-right: 0; }
-  .fact { padding: 16px 16px 16px 0; }
-  .section { padding: 52px 0; }
+  .fact { padding: 16px 18px; }
+  .fact:nth-child(2n+1) { border-left: 0; }
+  .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .section { padding: 40px 0; }
+  .section-panel, .prayer-panel { padding: 24px 22px; }
+  .festival-panel { padding: 22px 22px 20px; }
+  .meeting-feature, .past-list { padding-left: 22px; padding-right: 22px; }
   .gallery, .media-grid { grid-template-columns: 1fr 1fr; }
   .stat-row { grid-template-columns: 1fr 1fr; }
   .past-row { grid-template-columns: 1fr; gap: 4px; }
   .next-callout .countdown { margin-left: 0; }
   .festival-row { grid-template-columns: 1fr; gap: 2px; }
   .form-grid { grid-template-columns: 1fr; }
-  .nav { display: none; position: absolute; top: 60px; left: 0; right: 0; background: var(--paper-raised); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; padding: 8px 20px 16px; }
+  .nav {
+    display: none; position: absolute; top: 68px; left: 12px; right: 12px;
+    background: var(--glass-bg-strong);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow);
+    border-radius: var(--glass-radius);
+    flex-direction: column; align-items: stretch; padding: 10px; gap: 2px;
+  }
   .nav.open { display: flex; }
+  .nav a { min-height: 44px; }
   .menu-btn { display: block; }
-  .topbar { position: relative; }
   .topbar-inner { position: relative; }
 }
 @media (max-width: 520px) {
   .gallery, .media-grid { grid-template-columns: 1fr; }
   .facts-grid { grid-template-columns: 1fr; }
-  .fact { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--line); }
-  .fact:last-child { border-bottom: 0; }
+  .fact + .fact { border-left: 0; border-top: 1px solid var(--line); }
   .stat-row { grid-template-columns: 1fr 1fr; }
+  .hero-media figcaption, .festival-figure figcaption { font-size: 0.8rem; padding: 8px 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .hero-media img { animation: none; }
-  .btn { transition: none; }
+  .btn, .glass-btn, .menu-btn, .nav a { transition: none; }
 }
+
+/* Reduce transparency: glass falls back to opaque paper. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel, .glass-panel-strong, .glass-btn, .glass-pill, .glass-nav,
+  .topbar, .menu-btn, .hero-media figcaption, .festival-figure figcaption {
+    background: var(--paper-raised);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .next-callout { background: var(--green); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* ---- admin (Builder 2) ---- */
+/* Liquid Glass admin (Operate mode). Uses the shared glass tokens and
+   classes defined in :root / the shared glass system above (Builder 1):
+   --glass-bg, --glass-bg-strong, --glass-border, --glass-edge,
+   --glass-blur, --glass-shadow, --glass-shadow-sm, --glass-radius and
+   .glass-panel, .glass-panel-strong, .glass-btn, .glass-pill, .glass-nav.
+   Each var() below still carries a fallback matching the intended
+   warm-paper glass, so the admin keeps reading if a token ever moves.
+   NOTE (2026-12-06): the tokens did not exist when this work started —
+   Builder 1 landed them mid-task, and this section was aligned to them
+   (same ring + soft-shadow convention, same blur, radius 20px). */
+
+/* Soft warm wash behind the admin so the glass has something to refract. */
+.admin-shell {
+  background:
+    radial-gradient(420px 300px at 12% 8%, rgba(180, 85, 45, 0.10), transparent 70%),
+    radial-gradient(480px 340px at 88% 4%, rgba(185, 143, 46, 0.12), transparent 70%),
+    var(--paper);
+}
+
+/* Frosted glass top bar — sticky, so content scrolls and blurs beneath it. */
+.admin-top {
+  background: var(--glass-bg, rgba(255, 253, 247, 0.62));
+  -webkit-backdrop-filter: var(--glass-blur, blur(18px) saturate(1.4));
+  backdrop-filter: var(--glass-blur, blur(18px) saturate(1.4));
+}
+.admin-top .wrap {
+  height: auto; min-height: 60px;
+  padding-top: 8px; padding-bottom: 8px;
+  flex-wrap: wrap; row-gap: 8px;
+}
+.admin-top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.admin-top .btn, .admin-body .btn { min-height: 44px; }
+.admin-new-btn { box-shadow: 0 2px 12px rgba(180, 85, 45, 0.35); }
+/* .btn sets a transparent border after .glass-btn in source order; this
+   re-asserts the glass border for glass buttons inside the admin. */
+.admin-shell .glass-btn {
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.65));
+  background: var(--glass-bg-strong, rgba(255, 253, 247, 0.8));
+}
+
+/* One authored settle: glass panels fade and lift 10px once on entry. */
+.admin-settle { animation: admin-settle-in 480ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+@keyframes admin-settle-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.stat-row .admin-stat:nth-child(2) { animation-delay: 60ms; }
+.stat-row .admin-stat:nth-child(3) { animation-delay: 120ms; }
+.stat-row .admin-stat:nth-child(4) { animation-delay: 180ms; }
+
+/* Glass stat panels. (.stat's own rules sit after .glass-panel, so this
+   re-asserts the glass treatment for the admin's stats.) */
+.admin-stat {
+  background: var(--glass-bg, rgba(255, 253, 247, 0.62));
+  -webkit-backdrop-filter: var(--glass-blur, blur(18px) saturate(1.4));
+  backdrop-filter: var(--glass-blur, blur(18px) saturate(1.4));
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.65));
+  border-radius: var(--glass-radius, 20px);
+  box-shadow:
+    0 0 0 1px var(--glass-edge, rgba(30, 26, 20, 0.1)),
+    var(--glass-shadow-sm, 0 2px 12px rgba(30, 26, 20, 0.08));
+}
+
+/* Glass tab bar — the shared .glass-pill frosted pill; the active tab is
+   a strong-glass chip. */
+.admin-tabs {
+  display: flex; width: fit-content; max-width: 100%;
+  gap: 4px; padding: 4px; margin-bottom: 20px;
+  background: var(--glass-bg, rgba(255, 253, 247, 0.62));
+  -webkit-backdrop-filter: var(--glass-blur, blur(18px) saturate(1.4));
+  backdrop-filter: var(--glass-blur, blur(18px) saturate(1.4));
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.65));
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 1px var(--glass-edge, rgba(30, 26, 20, 0.1)),
+    var(--glass-shadow-sm, 0 2px 12px rgba(30, 26, 20, 0.08));
+}
+.admin-tab {
+  border: 0; border-radius: 999px; padding: 10px 18px; min-height: 44px;
+  background: transparent; color: var(--muted);
+}
+.admin-tab:hover { color: var(--ink); background: rgba(255, 255, 255, 0.45); }
+.admin-tab.active {
+  background: var(--glass-bg-strong, rgba(255, 253, 247, 0.8));
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--glass-edge, rgba(30, 26, 20, 0.1)),
+    var(--glass-shadow-sm, 0 2px 12px rgba(30, 26, 20, 0.08));
+}
+
+/* Glass content panels. (.panel's own rules sit after .glass-panel, so
+   this re-asserts the glass treatment. Fields inside stay solid white
+   so text is always readable on glass.) */
+.admin-panel {
+  background: var(--glass-bg, rgba(255, 253, 247, 0.62));
+  -webkit-backdrop-filter: var(--glass-blur, blur(18px) saturate(1.4));
+  backdrop-filter: var(--glass-blur, blur(18px) saturate(1.4));
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.65));
+  border-radius: var(--glass-radius, 20px);
+  box-shadow:
+    0 0 0 1px var(--glass-edge, rgba(30, 26, 20, 0.1)),
+    var(--glass-shadow, 0 8px 32px rgba(30, 26, 20, 0.1));
+}
+
+/* Ruled meeting rows on the opaque paper panel — no nested glass cards
+   inside the glass Meetings panel. */
+.admin-row {
+  display: flex; justify-content: space-between; gap: 16px; align-items: flex-start;
+  padding: 16px 0; flex-wrap: wrap;
+  background: var(--paper-raised);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0; border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.admin-row:last-child { border-bottom: 0; margin-bottom: 0; }
+.admin-row .actions .btn { min-height: 44px; }
+
+/* Hint under the in-tab + New meeting button. */
+.admin-hint { color: var(--muted); font-size: 0.92rem; margin: 10px 0 4px; max-width: 62ch; }
+
+/* Empty state: big call-to-action, one line saying what happens. */
+.admin-empty {
+  text-align: center; padding: 44px 24px 40px; margin-top: 8px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--glass-radius, 20px);
+  background: var(--glass-bg-strong, rgba(255, 253, 247, 0.8));
+}
+.admin-empty-icon { display: inline-flex; color: var(--terra); margin-bottom: 12px; }
+.admin-empty h4 { font-family: var(--font-display); font-size: 1.35rem; color: var(--ink); margin: 0 0 6px; }
+.admin-empty p { color: var(--muted); max-width: 46ch; margin: 0 auto 20px; }
+.admin-empty-cta { min-height: 48px; padding: 12px 28px; font-size: 1rem; }
+
+/* Glass dropzone and media cells. */
+.admin-dropzone {
+  background: var(--glass-bg, rgba(255, 253, 247, 0.62));
+  -webkit-backdrop-filter: var(--glass-blur, blur(18px) saturate(1.4));
+  backdrop-filter: var(--glass-blur, blur(18px) saturate(1.4));
+  border: 1px dashed var(--glass-border, rgba(255, 255, 255, 0.65));
+  border-radius: var(--glass-radius, 20px);
+}
+.admin-dropzone.drag { border-color: var(--terra); background: rgba(253, 246, 240, 0.9); }
+.admin-media-cell {
+  background: var(--glass-bg, rgba(255, 253, 247, 0.62));
+  -webkit-backdrop-filter: var(--glass-blur, blur(18px) saturate(1.4));
+  backdrop-filter: var(--glass-blur, blur(18px) saturate(1.4));
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.65));
+  border-radius: var(--glass-radius, 20px);
+  box-shadow:
+    0 0 0 1px var(--glass-edge, rgba(30, 26, 20, 0.1)),
+    var(--glass-shadow-sm, 0 2px 12px rgba(30, 26, 20, 0.08));
+}
+
+/* Toast: deep green glass pill, fixed at the bottom. Slides/fades in. */
+.admin-toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 60;
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px;
+  max-width: calc(100vw - 32px);
+  background: color-mix(in srgb, var(--green) 88%, transparent);
+  -webkit-backdrop-filter: var(--glass-blur, blur(18px) saturate(1.4));
+  backdrop-filter: var(--glass-blur, blur(18px) saturate(1.4));
+  color: #f2ede0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px; padding: 6px 6px 6px 20px;
+  font-size: 0.95rem; font-weight: 600; line-height: 1.4;
+  box-shadow: 0 0 0 1px rgba(30, 26, 20, 0.12), var(--glass-shadow, 0 8px 32px rgba(30, 26, 20, 0.1));
+  animation: admin-toast-in 260ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.admin-toast-close {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; min-width: 44px; flex-shrink: 0;
+  border-radius: 999px; background: transparent; border: 0; color: #f2ede0;
+}
+.admin-toast-close:hover { background: rgba(255, 255, 255, 0.14); }
+@keyframes admin-toast-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .admin-tabs { width: 100%; }
+  .admin-tab { flex: 1; padding: 10px 8px; font-size: 0.85rem; text-align: center; white-space: nowrap; }
+  /* Let the three top-bar buttons wrap individually beside the wordmark
+     instead of dropping as one block (which left the wordmark alone on
+     its own row at 390px). */
+  .admin-top-actions { display: contents; }
+}
+@media (max-width: 520px) {
+  .admin-row .actions { width: 100%; }
+  .admin-row .actions .btn { flex: 1; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-settle { animation: none; }
+  .admin-toast { animation: none; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .admin-top, .admin-stat, .admin-panel, .admin-row,
+  .admin-media-cell, .admin-dropzone, .admin-tabs, .admin-empty {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: var(--paper-raised);
+  }
+  .admin-toast {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: var(--green);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .admin-stat, .admin-panel, .admin-row, .admin-media-cell { border-color: var(--line-strong); }
+}
+
+/* Form checkboxes must stay checkbox-sized: .field input { width: 100% }
+   otherwise stretches them to the full column width. The label row stays
+   the tap target. */
+.admin-shell .field input[type="checkbox"] { width: auto; flex: none; }
+
+/* Explicit placeholder colour (was the light browser default). */
+.admin-shell ::placeholder { color: var(--muted); }
+
+/* ---- add-meeting form: steps, quick dates, read-back, errors ---- */
+.form-step { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: 20px 0 4px; }
+.form-step:first-of-type { margin-top: 4px; }
+.quick-picks { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.quick-pick { border: 1px solid var(--line-strong); background: var(--paper-raised); border-radius: 999px; padding: 7px 13px; font-size: 0.85rem; font-weight: 600; color: var(--ink); min-height: 36px; }
+.quick-pick:hover { border-color: var(--terra); color: var(--terra-deep); }
+.quick-pick:active { transform: scale(0.97); }
+.date-preview { font-size: 0.92rem; color: var(--green); margin-top: 8px; }
+.field-error { color: #8a3a28; font-size: 0.9rem; margin-top: 6px; }
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #b4552d; outline: 2px solid rgba(180, 85, 45, 0.35); outline-offset: 1px; }
+.media-pick { display: flex; gap: 10px; align-items: center; font-size: 0.92rem; padding: 6px 0; cursor: pointer; }
+.media-pick img, .media-thumb-video { width: 56px; height: 42px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); flex-shrink: 0; }
+.media-thumb-video { display: inline-flex; align-items: center; justify-content: center; background: var(--paper-deep); color: var(--muted); font-size: 0.75rem; font-weight: 700; }

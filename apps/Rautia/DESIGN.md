@@ -1,9 +1,12 @@
 # DESIGN.md — Rautia
 
-World: warm paper, not lacquer. A community record, read in daylight —
-so the ground is paper (#F7F3EA), the ink is warm black, and the accents
-are terracotta (#B4552D), deep green (#2E4B3A) and a gold hairline
-(#B98F2E). Restraint in chrome, warmth in the type.
+World: warm paper seen through Apple Liquid Glass. A community record,
+read in daylight — the ground is paper (#F7F3EA), the ink is warm black,
+and the accents are terracotta (#B4552D), deep green (#2E4B3A) and a gold
+hairline (#B98F2E). Glass is the pinned aesthetic for this redesign:
+translucent panels with hairline light borders and soft depth, frosted
+sticky bars, glass pills and buttons — the warm paper always showing
+through. Restraint in chrome, warmth in the type.
 
 ## Tokens
 
@@ -12,7 +15,11 @@ are terracotta (#B4552D), deep green (#2E4B3A) and a gold hairline
 - Lines: `#DDD3BF`, strong `#C9BC9D`
 - Accents: terracotta `#B4552D` (action), green `#2E4B3A` (meetings),
   gold `#B98F2E` (rules, markers), gold-soft `#E8D9AC` (selection)
-- Radius: 14px. Elevation: a 1px hairline border, never a shadow halo.
+- Glass: `--glass-bg` 62% paper, `--glass-bg-strong` 80% paper,
+  `--glass-border` white 0.65, `--glass-edge` ink 10% ring,
+  `--glass-blur` 18px + saturate 1.4, `--glass-shadow` 0 8px 32px ink 10%
+- Radius: 14px (content), 20px (glass panels), 999px (pills/buttons).
+  Elevation: hairline light border + soft shadow, never a halo.
 - Type: Fraunces 600/700 display (self-hosted via @fontsource), Inter
   400/600/700 body. Display clamp(2.6rem, 6vw, 4.1rem); H2
   clamp(1.75rem, 3.4vw, 2.25rem); body 1rem/1.7, measure 68ch.
@@ -22,13 +29,19 @@ are terracotta (#B4552D), deep green (#2E4B3A) and a gold hairline
 - No eyebrow kickers above headings; the heading carries its own weight.
 - No identical icon+heading+text card grids; festivals and prayer
   points are quiet hairline lists, meetings are a feature block plus a
-  ruled past list.
-- No gradient text, no glassmorphism, no hard offset shadows.
+  ruled past list. Facts are one continuous glass panel with hairline
+  dividers, not four tiles. No glass-on-glass nesting: admin meeting
+  rows are opaque ruled rows inside the glass panel.
+- No gradient text, no hard offset shadows. Glass is the material, not
+  decoration: text on glass keeps ≥ 4.5:1 (gold-soft countdown labels,
+  darkened `#8A6D1F` section numbers, muted footer note).
 - Icons are drawn SVG, one 1.7 stroke weight. No emoji, no glyphs.
-- Contrast: body text ≥ 4.5:1 on paper.
-- Motion: one authored moment — sections fade and lift 14px once on
-  entry; the hero image settles from 1.06 scale; buttons press to 0.97.
-  `prefers-reduced-motion` freezes all of it.
+- Contrast: body text ≥ 4.5:1 on paper and on glass.
+- Motion: one authored moment per surface — sections fade and lift 14px
+  once on entry; the hero image settles from 1.06 scale; buttons press
+  to 0.97; toast slides/fades in 260ms. `prefers-reduced-motion` freezes
+  all of it, and `prefers-reduced-transparency` falls back to opaque
+  paper.
 - States covered: hover, focus-visible, disabled, empty (no meetings /
   no media), error (wrong passcode, failed upload), loading (uploading).
 - Browser surfaces themed: selection in gold-soft, focus rings in
