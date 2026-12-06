@@ -1,23 +1,33 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../season.dart';
+import 'character_animation.dart';
 
-/// The big seasonal banner, exactly as in the video — and the part
-/// that changes most when the season changes.
+/// The big seasonal banner — the homepage's focal point.
 ///
-/// * All — "TRAVEL SALE", powered by Safari, with the deal image.
-/// * Christmas — dark green, gold serif "CHRISTMAS", holly + ornaments
-///   that *sway* (a slow rotation, ±5°, not a spin — in the video the
-///   baubles hang and drift, they never rotate fully).
-/// * Winter — "GET READY FOR WINTERS", snowman + falling snowflakes.
-///
-/// Lag-free rules, enforced here:
-/// * No video, no Lottie, no GIF. Snow is 24 dots drawn by one
-///   [CustomPainter] behind a [RepaintBoundary] — the rest of the
-///   screen never repaints while it snows.
-/// * The snow controller runs ONLY in winter; the sway controller
-///   runs ONLY at Christmas. Both are disposed when the season
-///   changes away from them.
+/// FIXES (2026-12-06, from the user's simulator screenshots):
+/// 1. The All subtitle ("Up to 70% off…") was printed TWICE — once
+///    at the top and once under the title. Now the top subtitle
+///    shows only for Christmas/Winter; All shows it once, under
+///    the title.
+/// 2. Winter: white "WINTERS" on pale blue, with snowflakes falling
+///    *over* the letters ("W1NTERS"). The banner blue is darker
+///    now (see season.dart), the title has a shadow, and the flakes
+///    are smaller, fewer (18) and dimmer — they read as snow behind
+///    the text, not noise on it.
+/// 3. Christmas ornaments were flower icons. They are now real
+///    baubles — a string, a red/gold ball with a highlight — that
+///    sway from their hanging point (rotation pivot at the top).
+/// 4. The banner finally has the character animation the user
+///    asked for. Winter (waving snowman) and Christmas (bouncing
+///    gift box) are still CustomPainter characters from
+///    character_animation.dart. But All now shows the REAL
+///    p5.brush animation: `assets/images/travel_girl.gif`, the
+///    48-frame render of the p5.brush sketch in
+///    `assets/animations/p5-travel-girl/` — re-rendered WITHOUT
+///    the baked-in title, because Flutter draws the title.
+///    (The Flutter-drawn TravelCharacter in character_animation.dart
+///    is kept as a fallback / for tests of the painter itself.)
 class SeasonalBanner extends StatefulWidget {
   const SeasonalBanner({super.key, required this.season, required this.theme});
 
@@ -50,6 +60,8 @@ class _SeasonalBannerState extends State<SeasonalBanner>
   @override
   Widget build(BuildContext context) {
     final theme = widget.theme;
+    final isChristmas = widget.season == Season.christmas;
+    final isWinter = widget.season == Season.winter;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 600),
       curve: Curves.easeInOut,
@@ -60,7 +72,7 @@ class _SeasonalBannerState extends State<SeasonalBanner>
       clipBehavior: Clip.antiAlias,
       child: Stack(
         children: [
-          if (widget.season == Season.winter)
+          if (isWinter)
             Positioned.fill(
               child: RepaintBoundary(
                 child: AnimatedBuilder(
@@ -72,74 +84,136 @@ class _SeasonalBannerState extends State<SeasonalBanner>
               ),
             ),
           Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
+            padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (theme.bannerSubtitle.isNotEmpty)
-                  Text(
-                    theme.bannerSubtitle,
-                    style: TextStyle(
-                      color: widget.season == Season.christmas
-                          ? theme.bannerText
-                          : theme.headerText.withValues(alpha: 0.7),
-                      fontWeight: FontWeight.w600,
-                      fontSize: 12,
-                      letterSpacing: 1.2,
-                    ),
-                  ),
-                // Christmas: gold serif title + swaying ornaments.
-                // Winter / All: big bold title.
-                if (widget.season == Season.christmas)
-                  Row(
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: Text(
-                          theme.bannerTitle,
+                      // Top subtitle: Christmas + Winter only.
+                      // All prints its subtitle once, under the title.
+                      if (!isChristmas && widget.season != Season.all &&
+                          theme.bannerSubtitle.isNotEmpty)
+                        Text(
+                          theme.bannerSubtitle,
                           style: TextStyle(
-                            fontFamily: 'serif',
-                            color: theme.bannerText,
-                            fontWeight: FontWeight.w900,
-                            fontSize: 34,
-                            letterSpacing: 0.5,
+                            color: Colors.white.withValues(alpha: 0.9),
+                            fontWeight: FontWeight.w600,
+                            fontSize: 12,
+                            letterSpacing: 1.2,
                           ),
                         ),
-                      ),
-                      _SwayingOrnament(controller: _controller),
-                      const SizedBox(width: 8),
-                      _SwayingOrnament(controller: _controller, delay: 0.5),
+                      if (isChristmas)
+                        Text(
+                          theme.bannerSubtitle,
+                          style: TextStyle(
+                            color: theme.bannerText,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 12,
+                            letterSpacing: 1.2,
+                          ),
+                        ),
+                      // Title + swaying baubles (Christmas).
+                      if (isChristmas)
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                theme.bannerTitle,
+                                style: TextStyle(
+                                  fontFamily: 'serif',
+                                  color: theme.bannerText,
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 30,
+                                  letterSpacing: 0.5,
+                                ),
+                              ),
+                            ),
+                            _Bauble(
+                              controller: _controller,
+                              color: const Color(0xFFC0392B),
+                            ),
+                            const SizedBox(width: 6),
+                            _Bauble(
+                              controller: _controller,
+                              delay: 0.5,
+                              color: const Color(0xFFE8C66A),
+                            ),
+                          ],
+                        )
+                      else
+                        Text(
+                          theme.bannerTitle,
+                          style: TextStyle(
+                            color: isWinter ? Colors.white : theme.bannerText,
+                            fontWeight: FontWeight.w900,
+                            fontSize: 30,
+                            height: 1.0,
+                            shadows: isWinter
+                                ? [
+                                    const Shadow(
+                                      color: Color(0x40000000),
+                                      offset: Offset(0, 2),
+                                      blurRadius: 4,
+                                    ),
+                                  ]
+                                : null,
+                          ),
+                        ),
+                      const SizedBox(height: 4),
+                      if (widget.season == Season.all)
+                        Text(
+                          theme.bannerSubtitle,
+                          style: TextStyle(
+                              color: theme.mutedText, fontSize: 13),
+                        ),
+                      if (theme.bannerPoweredBy.isNotEmpty) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          theme.bannerPoweredBy,
+                          style: TextStyle(
+                            color: isWinter
+                                ? Colors.white.withValues(alpha: 0.85)
+                                : theme.headerText.withValues(alpha: 0.6),
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.8,
+                          ),
+                        ),
+                      ],
                     ],
-                  )
-                else
-                  Text(
-                    theme.bannerTitle,
-                    style: TextStyle(
-                      color: widget.season == Season.winter
-                          ? Colors.white
-                          : theme.bannerText,
-                      fontWeight: FontWeight.w900,
-                      fontSize: 32,
-                      height: 1.0,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                // The character — the banner's one focal point.
+                switch (widget.season) {
+                  // The real p5.brush render (GIF, no baked-in title).
+                  // Its sky is the same #BFE0F2 as the banner, so the
+                  // letterbox blends invisibly.
+                  Season.all => ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.asset(
+                        'assets/images/travel_girl.gif',
+                        key: const Key('travel-girl-gif'),
+                        width: 150,
+                        height: 118,
+                        fit: BoxFit.contain,
+                        gaplessPlayback: true,
+                        cacheWidth: 480,
+                      ),
                     ),
-                  ),
-                const SizedBox(height: 4),
-                if (widget.season == Season.all)
-                  Text(
-                    theme.bannerSubtitle,
-                    style: TextStyle(color: theme.mutedText, fontSize: 13),
-                  ),
-                if (theme.bannerPoweredBy.isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    theme.bannerPoweredBy,
-                    style: TextStyle(
-                      color: theme.headerText.withValues(alpha: 0.6),
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.8,
+                  Season.winter => const Padding(
+                      padding: EdgeInsets.only(top: 8),
+                      child: SnowmanCharacter(),
                     ),
-                  ),
-                ],
+                  Season.christmas => const Padding(
+                      padding: EdgeInsets.only(top: 18),
+                      child: GiftBoxCharacter(),
+                    ),
+                },
               ],
             ),
           ),
@@ -149,47 +223,85 @@ class _SeasonalBannerState extends State<SeasonalBanner>
   }
 }
 
-class _SwayingOrnament extends StatelessWidget {
-  const _SwayingOrnament({required this.controller, this.delay = 0});
+/// A real bauble: a string from the top, a ball with a highlight.
+/// Sways ±0.09 rad around its hanging point (pivot at the top, so
+/// it swings like a pendulum, not a spinner).
+class _Bauble extends StatelessWidget {
+  const _Bauble({required this.controller, this.delay = 0, required this.color});
 
   final Animation<double> controller;
   final double delay;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: controller,
       builder: (context, child) {
-        // Slow sway: ±0.09 rad, phase-shifted per ornament.
         final angle = math.sin((controller.value + delay) * math.pi) * 0.09;
-        return Transform.rotate(angle: angle, child: child);
+        return Transform.rotate(
+          angle: angle,
+          alignment: Alignment.topCenter,
+          child: child,
+        );
       },
-      child: const Column(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.circle, size: 8, color: Color(0xFFC0392B)),
-          Icon(Icons.local_florist, size: 22, color: Color(0xFFE8C66A)),
+          Container(width: 1.5, height: 12, color: Colors.white70),
+          Container(
+            width: 6,
+            height: 4,
+            decoration: BoxDecoration(
+              color: const Color(0xFFE8C66A),
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+          Stack(
+            children: [
+              Container(
+                width: 20,
+                height: 20,
+                decoration: BoxDecoration(
+                  color: color,
+                  shape: BoxShape.circle,
+                ),
+              ),
+              Positioned(
+                left: 4,
+                top: 3,
+                child: Container(
+                  width: 6,
+                  height: 6,
+                  decoration: const BoxDecoration(
+                    color: Colors.white70,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );
   }
 }
 
-/// 24 snowflakes, falling in a loop. One painter, one value — cheap.
+/// 18 small, dim snowflakes — snow *behind* the text, not on it.
 class _SnowPainter extends CustomPainter {
   _SnowPainter({required this.progress});
 
   final double progress;
-  static const int _flakeCount = 24;
+  static const int _flakeCount = 18;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = Colors.white.withValues(alpha: 0.85);
+    final paint = Paint()..color = Colors.white.withValues(alpha: 0.6);
     for (var i = 0; i < _flakeCount; i++) {
-      final x = (i * 37.0 + 13) % size.width;
-      // Each flake falls at its own speed; wrap at the bottom.
+      final x = (i * 41.0 + 13) % size.width;
       final speed = 0.25 + (i % 5) * 0.07;
       final y = ((progress * speed + i * 0.13) % 1.0) * size.height;
-      final r = 1.5 + (i % 3);
+      final r = 1.0 + (i % 3) * 0.5;
       canvas.drawCircle(Offset(x, y), r, paint);
     }
   }

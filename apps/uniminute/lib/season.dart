@@ -94,7 +94,10 @@ class SeasonalTheme {
     mutedText: Color(0xFF4A6572),
     accent: Color(0xFF143E32),
     tileBackground: Color(0xFFDFF2FA),
-    bannerBackground: Color(0xFFA8D8EE),
+    // Darker sky blue (was #A8D8EE): the white "WINTERS" title and
+    // the snowflakes were unreadable on the pale blue in the user's
+    // screenshot — flakes landed on the white letters ("W1NTERS").
+    bannerBackground: Color(0xFF6FB0D8),
     bannerText: Colors.white,
     railBackground: Colors.white,
     searchHints: ['soup', 'moisturiser', 'hot cocoa', 'winter wear', 'gajak'],

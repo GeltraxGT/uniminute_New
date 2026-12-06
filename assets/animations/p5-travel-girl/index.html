@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Uniminute — Travel Girl (p5.brush)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #BFE0F2; }
+  #stage { position: relative; width: 480px; height: 360px; overflow: hidden; }
+  #stage canvas { display: block; }
+  .title {
+    position: absolute; left: 18px; top: 16px; z-index: 2;
+    font-family: Arial, Helvetica, sans-serif; color: #143E32;
+    font-weight: 900; font-size: 34px; line-height: 1.0; letter-spacing: 0.5px;
+  }
+  .sub {
+    position: absolute; left: 18px; top: 88px; z-index: 2;
+    font-family: Arial, Helvetica, sans-serif; color: #3A4A42;
+    font-weight: 600; font-size: 13px; width: 230px; line-height: 1.35;
+  }
+  .powered {
+    position: absolute; left: 18px; top: 128px; z-index: 2;
+    font-family: Arial, Helvetica, sans-serif; color: #3A4A42;
+    font-weight: 700; font-size: 10px; letter-spacing: 1px;
+  }
+  .powered b { color: #143E32; font-size: 13px; letter-spacing: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="title">TRAVEL<br>SALE</div>
+  <div class="sub">Up to 70% off luggage,<br>backpacks &amp; munchies</div>
+  <div class="powered">POWERED BY <b>safari</b></div>
+</div>
+<script>
+  // ?notext=1 hides the HTML title — used when rendering the scene
+  // for the Flutter banner, where the title is drawn by Flutter.
+  if (new URLSearchParams(location.search).get('notext') === '1') {
+    document.querySelectorAll('.title,.sub,.powered').forEach(function (el) {
+      el.style.display = 'none';
+    });
+  }
+</script>
+<script src="brush.js"></script>
+<script src="sketch.js"></script>
+</body>
+</html>

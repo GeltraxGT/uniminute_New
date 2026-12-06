@@ -396,6 +396,35 @@ class _SeasonTabs extends StatelessWidget {
   }
 }
 
+/// Press feedback, 12-principles `physics-active-state`: scale
+/// 0.97 while pressed (160 ms, ease-out). Used by tabs + bottom nav.
+class _TapScale extends StatefulWidget {
+  const _TapScale({required this.child, required this.onTap});
+  final Widget child;
+  final VoidCallback onTap;
+  @override
+  State<_TapScale> createState() => _TapScaleState();
+}
+
+class _TapScaleState extends State<_TapScale> {
+  var _pressed = false;
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: widget.onTap,
+      onTapDown: (_) => setState(() => _pressed = true),
+      onTapUp: (_) => setState(() => _pressed = false),
+      onTapCancel: () => setState(() => _pressed = false),
+      child: AnimatedScale(
+        scale: _pressed ? 0.97 : 1,
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOut,
+        child: widget.child,
+      ),
+    );
+  }
+}
+
 class _Tab extends StatelessWidget {
   const _Tab({
     required this.label,
@@ -414,7 +443,7 @@ class _Tab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = selected ? theme.accent : theme.headerText.withValues(alpha: 0.7);
-    return GestureDetector(
+    return _TapScale(
       onTap: onTap,
       child: Column(
         children: [
@@ -556,7 +585,7 @@ class _BottomNav extends StatelessWidget {
         children: [
           for (var i = 0; i < labels.length; i++)
             Expanded(
-              child: GestureDetector(
+              child: _TapScale(
                 onTap: () => onSelect(i),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -585,7 +614,7 @@ class _BottomNav extends StatelessWidget {
                 ),
               ),
             ),
-          GestureDetector(
+          _TapScale(
             onTap: () {},
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),

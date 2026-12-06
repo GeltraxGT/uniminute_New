@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:uniminute/main.dart';
 import 'package:uniminute/season.dart';
 import 'package:uniminute/catalog.dart';
+import 'package:uniminute/widgets/character_animation.dart';
 
 void main() {
   group('season', () {
@@ -87,5 +88,75 @@ void main() {
     await tester.pump(const Duration(milliseconds: 800));
     await tester.pump(const Duration(milliseconds: 800));
     expect(find.text('Traditional holiday plum cakes'), findsOneWidget);
+  });
+
+  group('layout fixes — user screenshots, 2026-12-06', () {
+    Future<void> pumpHome(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(const UniminuteApp());
+      await tester.pump();
+    }
+
+    testWidgets('390 px: no overflow in any season', (tester) async {
+      await pumpHome(tester);
+      // Flutter reports overflow as a FlutterError during pump,
+      // which fails the test — so reaching here IS the assertion.
+      for (final tab in ['All', 'Christmas', 'Winter']) {
+        await tester.tap(find.text(tab));
+        await tester.pump(const Duration(milliseconds: 800));
+        await tester.pump(const Duration(milliseconds: 800));
+      }
+    });
+
+    testWidgets('deal card shows exactly one deal, never a ghost pair',
+        (tester) async {
+      await pumpHome(tester);
+      await tester.tap(find.text('All'));
+      await tester.pump(const Duration(milliseconds: 800));
+      await tester.pump(const Duration(milliseconds: 800));
+      // Advance past one rotation, mid-entrance: only one name
+      // may ever be in the tree (the old AnimatedSwitcher stacked
+      // two, so "Laptop Backpack" and "Disinfectant Wipes" were
+      // both visible at once).
+      await tester.pump(const Duration(milliseconds: 2600));
+      await tester.pump(const Duration(milliseconds: 150));
+      const names = [
+        'Power Bank',
+        'Luggage Weighing Scale',
+        'Laptop Backpack',
+        'Disinfectant Wipes',
+      ];
+      final shown = names
+          .where((n) => find.text(n).evaluate().isNotEmpty)
+          .length;
+      expect(shown, 1);
+    });
+
+    testWidgets('All banner subtitle appears exactly once', (tester) async {
+      await pumpHome(tester);
+      await tester.tap(find.text('All'));
+      await tester.pump(const Duration(milliseconds: 800));
+      expect(
+        find.text('Up to 70% off luggage, backpacks & munchies'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('each season shows its character', (tester) async {
+      await pumpHome(tester);
+      await tester.tap(find.text('All'));
+      await tester.pump(const Duration(milliseconds: 800));
+      // All shows the real p5.brush GIF, not the Flutter painter.
+      expect(find.byKey(const Key('travel-girl-gif')), findsOneWidget);
+      await tester.tap(find.text('Winter'));
+      await tester.pump(const Duration(milliseconds: 800));
+      expect(find.byType(SnowmanCharacter), findsOneWidget);
+      await tester.tap(find.text('Christmas'));
+      await tester.pump(const Duration(milliseconds: 800));
+      expect(find.byType(GiftBoxCharacter), findsOneWidget);
+    });
   });
 }
