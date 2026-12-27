@@ -1,6 +1,11 @@
-// The Rautia story — the site's own words, supplied by the site owner.
-// Do not rewrite this copy without the owner's word; the admin edits
-// meetings and media, not this text.
+// The Rautia story — rewritten 2026-12-27 from the Wikipedia article
+// "Rautia", on the owner's word ("rewrite ... according to the
+// wikipedia ... just keep that and discard others"). The earlier
+// owner-supplied story text (tribal militia, "lesser Rajput",
+// festivals, missionary framing) was discarded in that rewrite.
+// The "From Wikipedia" section on the site carries the full article;
+// these four sections are the same facts, arranged as the site's
+// History / Lives / Beliefs / Needs.
 
 export type Section = {
   id: string;
@@ -12,38 +17,36 @@ export type Section = {
 export const SECTIONS: Section[] = [
   {
     id: 'history',
-    title: 'Introduction & History',
-    lead: 'A small group of the Rautia, or Raute, people live in central and northern Bangladesh. A much larger population lives in northeast India.',
+    title: 'History',
+    lead: 'In 1812 Jagirdar Bakhtar Say along with Parganait Mundal Singh rebelled against excessive tax imposition.',
     paragraphs: [
-      'According to tradition, they were a tribal militia who helped a prince and received land as a payment for their services. Their name, Rautias, means “lesser Rajput.” After receiving their land, they took up the profession as farmers, a job deemed below the status of a Rajput.',
-      'The Rautia live mainly in villages with other castes. They grow rice, wheat, millet, sugarcane, vegetables and fruit on their farms. Some Rautias have moved to cities and taken up other occupations such as factory workers, public administrators and shopkeepers. Many Rautia are unable to read and write. The primary language of the Rautia is a dialect of Hindi called Sadri. Many also speak Bengali, the major language of the area where they live.',
+      'During British colonial rule, some Rautia populations migrated from their native state to Assam, Bengal, and Nepal seeking employment in tea gardens and became the natives of these states.',
+      'The Rautia/Routia is a Hindu Caste community and Kshatriya Varna by its origin. The Rautia Caste is an upper caste in its Sadan ethnic community and because of being a Sadan caste, the mother tongue culture is Sadani which is known as Nagpuri or Sadri found in the states of Jharkhand, Bihar, Chhattisgarh, Odisha, Assam and Bengal in India. The presence of Rautia caste is also seen in countries like Nepal and Bangladesh.',
     ],
   },
   {
     id: 'lives',
-    title: 'What Are Their Lives Like?',
-    lead: 'Most of the Rautia people live in a similar way as their ancestors did, tilling the soil of Bangladesh.',
+    title: 'Lives',
+    lead: 'The Rautia are found in the states of Jharkhand, Bihar, Chhattisgarh, Odisha, Assam and Bengal in India, and in Nepal and Bangladesh.',
     paragraphs: [
-      'Many of their villages do not have electricity, access to clean water or indoor plumbing. Many young Rautias have left the rural life to pursue educational and economic opportunities in urban centers.',
-      'The eldest son in many Rautia families inherits all or half of his father’s property. It is the duty of the eldest brother to give land and property to his younger brothers. The Rautia generally marry within their caste. Often they marry their cousins. They sometimes will marry outsiders who have nearly the same rank as theirs in the Hindu caste system.',
-      'The Rautia bury their dead. They employ Brahmins to officiate at their important family rituals like births, weddings and funerals. Caste councils promote their interests and settle legal disputes.',
+      'Their native language is Nagpuri, also called Sadri, and their mother-tongue culture is Sadani. Hindi, Odia and Bengali are also spoken.',
+      'The community has several clans. Marriage is forbidden within same clan and allowed within different clans.',
     ],
   },
   {
     id: 'beliefs',
-    title: 'What Are Their Beliefs?',
-    lead: 'The Rautias practice Hinduism, the ancient religion of India, along with folk religion.',
+    title: 'Beliefs',
+    lead: 'The Rautia follow Folk Hinduism.',
     paragraphs: [
-      'The Rautias venerate their ancestors and try to ward off evil spirits with rituals. The Rautias worship and serve the gods of the Hindu pantheon. Hindus believe that by performing rituals and good works that they will attain moksha, or freedom from the endless cycle of birth, death and rebirth. The Rautias visit Hindu temples and offer prayers, food, flowers and incense to their gods. There are many forms of Hinduism, each with its own deities and beliefs.',
-      'The main yearly holidays of the Rautia people are Holi, the festival of colors, Diwali, the festival of lights, Navratri, the celebration of autumn, and Rama Navami, Rama’s birthday. There are no known believers among the Rautia of Bangladesh.',
+      'Rautia is a Hindu Caste Community and Kshatriya Varna by its origin, and their culture is Sadani.',
     ],
   },
   {
     id: 'needs',
-    title: 'What Are Their Needs?',
-    lead: 'The Rautias need to hear the life-changing message of Jesus Christ in a way they can understand.',
+    title: 'Needs',
+    lead: 'Rautia are included in the list of Other Backward Class in Jharkhand, Chhattisgarh and Odisha.',
     paragraphs: [
-      'They need to see the love and mercy of Christ lived out before them in practical ways. They need help in educating their children and in gaining access to modern medicine.',
+      'In 2016, The Dr Ram Dayal Munda Tribal Research Institute recommended inclusion of Rautia caste in Scheduled Tribe list. According to TRI, Rautia have primitive features and distinctive culture, and are backward in social, educational and economical aspects. The Government of Jharkhand sent the proposal to the Ministry of Tribal Affairs, Government of India.',
     ],
   },
 ];
@@ -54,16 +57,10 @@ export const PRAYER_POINTS: string[] = [
   'Pray that God will overthrow spiritual forces of darkness opposing the spread of His gospel among the Rautia people in India and Bangladesh.',
 ];
 
-export const FESTIVALS = [
-  { name: 'Holi', note: 'The festival of colors.' },
-  { name: 'Diwali', note: 'The festival of lights.' },
-  { name: 'Navratri', note: 'The celebration of autumn.' },
-  { name: 'Rama Navami', note: 'Rama’s birthday.' },
-];
-
+// Facts strip — Wikipedia only (same facts as the "From Wikipedia" section).
 export const FACTS = [
-  { label: 'Language', value: 'Sadri, a dialect of Hindi — many also speak Bengali' },
-  { label: 'Where they live', value: 'Central and northern Bangladesh, and northeast India' },
-  { label: 'Livelihood', value: 'Rice, wheat, millet, sugarcane, vegetables and fruit' },
-  { label: 'The name', value: 'Rautia means “lesser Rajput”' },
+  { label: 'Language', value: 'Nagpuri/Sadri (native); Hindi, Odia, Bengali (secondary)' },
+  { label: 'Where they live', value: 'Jharkhand, Chhattisgarh, Bihar, Odisha — also Assam, Bengal, Nepal, Bangladesh' },
+  { label: 'Religion', value: 'Folk Hinduism' },
+  { label: 'Classification', value: 'Other Backward Class (Jharkhand, Chhattisgarh, Odisha)' },
 ];

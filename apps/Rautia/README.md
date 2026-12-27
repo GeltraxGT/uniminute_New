@@ -39,15 +39,13 @@ typed them, in every language. The admin portal itself stays in English.
 
 - **Public site** — History, Lives, Beliefs (with the four festivals),
   Needs, Prayer Points, the next meeting with a live countdown, past
-  meetings, and a photo/video gallery. The story text was supplied by
-  the site owner; the two images are illustrations, not photographs of
-  named people. A **From Wikipedia** section carries the full Wikipedia
-  article as given — the Raut (caste) note, the Religions / Languages /
-  Country / Original state facts, the introduction, History (1812 revolt
-  and the tea-garden migration), Present circumstances (clan marriage
-  rules), Official classification (OBC listing and the 2016 ST-list
-  recommendation), the eight references and the categories — in all
-  three languages.
+  meetings, and a photo/video gallery. The story text follows the
+  Wikipedia article “Rautia” (rewritten from it 2026-12-27 on the
+  owner's word; the earlier owner-supplied text was discarded) — the
+  four sections History, Lives, Beliefs and Needs, the facts strip
+  and the hero standfirst all come from the article; the full article
+  with its references sits in the **From Wikipedia** section. The two
+  images are illustrations, not photographs of named people.
 - **Admin portal** — passcode gate, dashboard (next meeting, counts),
   Meetings (add / edit / delete: title, date & time, location, what was
   spoken about, what the next meeting can talk about, attach photos),

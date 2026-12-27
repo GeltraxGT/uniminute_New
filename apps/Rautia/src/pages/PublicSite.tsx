@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Reveal from '../components/Reveal';
 import OdishaSkyline from '../components/OdishaSkyline';
+import LogoMark from '../components/LogoMark';
 import { CONTENT, LANGS, LOCALES, UI, type Lang, type UiStrings } from '../i18n';
 import {
   loadMedia,
@@ -159,6 +160,7 @@ export default function PublicSite({
   const c = CONTENT[lang];
   const locale = LOCALES[lang];
 
+  const rootRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
@@ -207,6 +209,19 @@ export default function PublicSite({
     };
   }, []);
 
+  // Language switch: replay a short GSAP-style fade-and-rise over the
+  // page (transform + opacity only, so it costs nothing to run). Runs
+  // on mount too, as a soft page entrance.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    root.classList.remove('is-switching');
+    void root.offsetWidth; // restart the animation
+    root.classList.add('is-switching');
+    const id = window.setTimeout(() => root.classList.remove('is-switching'), 700);
+    return () => window.clearTimeout(id);
+  }, [lang]);
+
   const titleWords = t.heroTitle.split(' ');
   const wikiIndex = String(c.sections.length + 1).padStart(2, '0');
   const prayerIndex = String(c.sections.length + 2).padStart(2, '0');
@@ -214,10 +229,10 @@ export default function PublicSite({
   const galleryIndex = String(c.sections.length + 4).padStart(2, '0');
 
   return (
-    <div className="site-oui">
+    <div ref={rootRef} className="site-oui">
       <header className={`oui-header${solid ? ' is-solid' : ''}`}>
         <div className="wrap oui-header-inner">
-          <a className="oui-wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Rautia.</a>
+          <a className="oui-wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><LogoMark className="oui-logo" /><span>Rautia.</span></a>
           <nav className={`oui-nav${menuOpen ? ' open' : ''}`} aria-label="Sections">
             <a href="#history" onClick={() => setMenuOpen(false)}>{t.navHistory}</a>
             <a href="#lives" onClick={() => setMenuOpen(false)}>{t.navLives}</a>
@@ -296,22 +311,6 @@ export default function PublicSite({
                   ))}
                 </div>
               </Reveal>
-              {s.id === 'beliefs' && (
-                <Reveal delay={80}>
-                  <div className="oui-festivals">
-                    {c.festivals.map((f) => (
-                      <div className="oui-festival-row" key={f.name}>
-                        <h3>{f.name}</h3>
-                        <p>{f.note}</p>
-                      </div>
-                    ))}
-                    <figure className="oui-figure">
-                      <img src="/images/diwali.jpg" alt={t.diwaliCaption} />
-                      <figcaption>{t.diwaliCaption}</figcaption>
-                    </figure>
-                  </div>
-                </Reveal>
-              )}
             </div>
           </section>
         ))}
@@ -454,7 +453,7 @@ export default function PublicSite({
           <p className="oui-footer-big">{t.heroTitle}</p>
           <div className="oui-footer-row">
             <div>
-              <a className="oui-wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Rautia.</a>
+              <a className="oui-wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><LogoMark className="oui-logo" /><span>Rautia.</span></a>
               <p className="oui-footer-about">{t.footerAbout}</p>
             </div>
             <div className="oui-footer-links">

@@ -17,10 +17,26 @@
 > Odisha touch (same day): a hand-drawn skyline of the state's temples
 > and monuments in gold line art across the top of the black footer
 > (`src/components/OdishaSkyline.tsx`, original drawing, no asset
-> copied) — Jagannath shikhara with its flag, a tiered shrine, the
-> Dhauli stupa, the Mukteswara torana arch, the Konark wheel and a
-> tiered temple, under the sun, birds and the waves. The sun turns
-> slowly; the rest is still.
+> copied) — Jagannath shikhara with its flag and chakra, the Rajarani
+> temple, the Dhauli stupa, the Mukteswara torana arch, the Konark
+> wheel (24 spokes) and the Lingaraj temple, under the sun, birds and
+> the waves. v2 refined the linework (two stroke weights, truer
+> silhouettes). The sun turns slowly; the rest is still.
+> Story text (same day): History, Lives, Beliefs and Needs were
+> rewritten from the Wikipedia article "Rautia" on the owner's word;
+> the earlier owner-supplied text (tribal militia, "lesser Rajput",
+> festivals, missionary framing) was discarded. The facts strip is
+> Wikipedia-only too. The hero standfirst now follows the article's
+> introduction. The full article stays in the "From Wikipedia" section.
+> Language switch (same day): changing language replays a short
+> GSAP-style fade-and-rise (power3.out easing, transform + opacity
+> only, no new dependency); the active language's underline slides in.
+> Logo (same day): concept A "Rising R" was chosen. Kit in
+> `public/logo*.svg`, `public/favicon.svg`, app-icon PNGs and
+> `public/site.webmanifest`; the mark sits in the header and footer
+> via `src/components/LogoMark.tsx`; usage guide in
+> `logo-concepts/brand-guidelines.md`. Colours: terracotta `#B4552D`
+> (the site's `--terra`) for the R, gold `#C9A227` for the sun.
 
 World: warm paper seen through Apple Liquid Glass. A community record,
 read in daylight — the ground is paper (#F7F3EA), the ink is warm black,
