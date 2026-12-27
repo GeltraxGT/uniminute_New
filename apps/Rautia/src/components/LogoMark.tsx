@@ -3,6 +3,13 @@
  * 2026-12-27). One unbroken stroke draws the R, with the sun rising
  * over it. The R takes currentColor so it inverts with the header
  * (white over the hero, ink on white); the sun stays gold.
+ *
+ * The viewBox is cropped tight to the artwork (stroke-inclusive ink
+ * bbox x 67–216, y 16–230, plus 1 unit of padding). The old 0 0 256 256
+ * box had lopsided dead space — 67 units on the left, 40 on the
+ * right — so the mark sat off-centre in its own box and never looked
+ * aligned with the name next to it. With the tight box, flex
+ * centering aligns the artwork itself.
  */
 export default function LogoMark({
   className,
@@ -14,7 +21,7 @@ export default function LogoMark({
   return (
     <svg
       className={className}
-      viewBox="0 0 256 256"
+      viewBox="66 15 151 216"
       aria-hidden="true"
       fill="none"
     >

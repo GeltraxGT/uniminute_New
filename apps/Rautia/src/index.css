@@ -700,6 +700,12 @@ html[lang="or"] .site-oui :is(h1, h2, h3, .oui-title, .oui-hero-title) {
 .site-oui .oui-header-inner { display: flex; align-items: center; justify-content: space-between; height: 84px; gap: 24px; }
 .site-oui .oui-wordmark { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; color: inherit; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; }
 .site-oui .oui-logo { width: 28px; height: 28px; flex: none; }
+/* Footer wordmark: the mark is sized by height (1.5rem, so its ink
+   stays the same height as before the viewBox crop) and nudged 1px
+   up, which puts the artwork's centre on the name's cap centre —
+   measured in the browser, the cap centre sits ~1px above the line
+   box centre that flex aligns to. */
+.site-oui .oui-footer .oui-logo { width: auto; height: 1.5rem; transform: translateY(-1px); }
 .site-oui .oui-nav { display: flex; gap: 36px; }
 .site-oui .oui-nav a { color: inherit; text-decoration: none; font-size: 0.95rem; white-space: nowrap; }
 .site-oui .oui-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -711,15 +717,22 @@ html[lang="or"] .site-oui :is(h1, h2, h3, .oui-title, .oui-hero-title) {
 .site-oui .lang-text-btn.active { opacity: 1; font-weight: 700; }
 .site-oui .lang-text-btn.active::after { transform: scaleX(1); }
 
-/* Language switch: a short GSAP-style fade-and-rise (power3.out easing),
-   transform + opacity only — no layout work, no new dependency, and it
-   replays every time the language changes. Sections stagger slightly,
-   like a GSAP stagger. */
+/* Language switch, part 1 — fade OUT before the text changes, so the
+   switch never blinks. The new text then fades in via .is-switching. */
+.site-oui.is-leaving .oui-header,
+.site-oui.is-leaving .oui-facts,
+.site-oui.is-leaving .oui-section,
+.site-oui.is-leaving .oui-footer { opacity: 0; transform: translateY(-10px); transition: opacity 200ms ease, transform 200ms ease; }
+
+/* Language switch, part 2 — a short GSAP-style fade-and-rise
+   (power3.out easing), transform + opacity only — no layout work, no
+   new dependency, and it replays every time the language changes.
+   Sections stagger slightly, like a GSAP stagger. */
 @keyframes oui-lang-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 .site-oui.is-switching .oui-hero-copy,
 .site-oui.is-switching .oui-facts,
 .site-oui.is-switching .oui-section,
-.site-oui.is-switching .oui-footer { animation: oui-lang-in 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.site-oui.is-switching .oui-footer { animation: oui-lang-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .site-oui.is-switching .oui-section:nth-of-type(3) { animation-delay: 0.05s; }
 .site-oui.is-switching .oui-section:nth-of-type(4) { animation-delay: 0.1s; }
 .site-oui.is-switching .oui-section:nth-of-type(5) { animation-delay: 0.15s; }
@@ -734,7 +747,7 @@ html[lang="or"] .site-oui :is(h1, h2, h3, .oui-title, .oui-hero-title) {
 /* Hero background: the village illustration full-bleed, with a slow
    Ken Burns drift and a dark shade so the white headline stays readable. */
 .site-oui .oui-hero-bg { position: absolute; inset: -6%; will-change: transform; }
-.site-oui .oui-hero-bg-img { position: absolute; inset: 0; background: url(/images/fields.jpg) center 62% / cover no-repeat; animation: oui-hero-kenburns 18s ease-in-out infinite alternate; }
+.site-oui .oui-hero-bg-img { position: absolute; inset: 0; background: url(/images/fields.jpg) center 62% / cover no-repeat; background-image: image-set(url(/images/fields.webp) type("image/webp"), url(/images/fields.jpg) type("image/jpeg")); animation: oui-hero-kenburns 18s ease-in-out infinite alternate; }
 @keyframes oui-hero-kenburns { from { transform: scale(1); } to { transform: scale(1.07); } }
 .site-oui .oui-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 14, 22, 0.58) 0%, rgba(8, 14, 22, 0.32) 42%, rgba(8, 14, 22, 0.68) 100%); }
 .site-oui .oui-hero-copy { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 96px 20px 40px; color: #fff; will-change: transform, opacity; }
@@ -832,11 +845,18 @@ html[lang="or"] .site-oui :is(h1, h2, h3, .oui-title, .oui-hero-title) {
 /* footer — solid black, big sign-off line */
 .site-oui .oui-footer { background: #000; color: #fff; padding: 0 0 48px; }
 /* Odisha skyline band: gold line art, full-bleed across the footer top.
-   The sun in it turns slowly; everything else is still. */
+   The art itself is the Sepak Takraw site's (see OdishaSkyline.tsx);
+   its motion (flag wave, wheel and sun spin, wave drift) is ported
+   from that repo too. */
 .site-oui .oui-footer-skyline { color: #c9a227; padding: 72px 0 0; }
 .site-oui .oui-footer-skyline svg { display: block; width: 100%; height: auto; }
-.site-oui .oui-sky-sun { transform-box: fill-box; transform-origin: center; animation: oui-sun-spin 60s linear infinite; }
-@keyframes oui-sun-spin { to { transform: rotate(360deg); } }
+@keyframes odisha-spin { to { transform: rotate(360deg); } }
+.site-oui .odisha-spin { animation: odisha-spin 60s linear infinite; }
+@keyframes odisha-flag { to { transform: skewY(7deg) scaleX(0.9); } }
+.site-oui .odisha-flag { transform-origin: 150px -14px; animation: odisha-flag 1.8s ease-in-out infinite alternate; }
+@keyframes odisha-wave { to { transform: translateX(40px); } }
+.site-oui .odisha-wave { animation: odisha-wave 4s linear infinite; }
+.site-oui .odisha-wave-back { animation-duration: 7s; animation-direction: reverse; }
 .site-oui .oui-footer .wrap { padding-top: 72px; }
 .site-oui .oui-footer-big { font-weight: 700; font-size: clamp(2.5rem, 6vw, 4.25rem); line-height: 1.05; letter-spacing: -0.03em; color: #fff; margin: 0 0 64px; }
 .site-oui .oui-footer-row { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding-bottom: 48px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
@@ -874,7 +894,7 @@ html[lang="or"] .site-oui :is(h1, h2, h3, .oui-title, .oui-hero-title) {
   .site-oui .oui-hero-cta { flex-direction: column; gap: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-oui .oui-hero-bg-img, .site-oui .oui-scroll-line, .site-oui .oui-sky-sun, .site-oui .lang-text-btn::after { animation: none; transition: none; }
+  .site-oui .oui-hero-bg-img, .site-oui .oui-scroll-line, .site-oui .odisha-spin, .site-oui .odisha-flag, .site-oui .odisha-wave, .site-oui .lang-text-btn::after { animation: none; transition: none; }
   .site-oui.is-switching .oui-hero-copy,
   .site-oui.is-switching .oui-facts,
   .site-oui.is-switching .oui-section,
@@ -883,3 +903,6 @@ html[lang="or"] .site-oui :is(h1, h2, h3, .oui-title, .oui-hero-title) {
   .site-oui .oui-hero-sub, .site-oui .oui-hero-cta { transition: none; opacity: 1; transform: none; }
   .site-oui .oui-hero-veil { display: none; }
 }
+
+/* Shown while the lazily-loaded admin chunk downloads. */
+.admin-loading { min-height: 100svh; display: grid; place-items: center; background: #fdfbf3; color: #8a6d1f; font-size: 1rem; }

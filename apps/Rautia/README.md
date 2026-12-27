@@ -12,11 +12,40 @@ Per the claude-seo skill (technical + schema + sitemap + hreflang + GEO):
 JSON-LD `Organization` + `WebSite` block; `public/robots.txt` and
 `public/sitemap.xml` exist; `public/llms.txt` summarises the site for AI
 crawlers; the meta description updates with the language. All canonical
-and share URLs point at `https://geltrax69.github.io/Rautiasamaj/` —
-GitHub Pages must be turned on for `Geltrax69/Rautiasamaj` before those
-resolve. True `hreflang` is not wired yet: the site is one URL with the
-language in localStorage, so there are no per-language URLs to point
-hreflang at — that needs a routing change if he wants it.
+and share URLs point at `https://www.rautiasamaj.in/` — the live domain
+(the GitHub Pages URL it used to point at is gone). True `hreflang` is
+not wired yet: the site is one URL with the language in localStorage, so
+there are no per-language URLs to point hreflang at — that needs a
+routing change if he wants it.
+
+## Performance
+
+Measured from the live site's HAR (2026-12-27, `www.rautiasamaj.in`):
+first load is 17 requests / ~747 kB decoded (much less transferred —
+JS/CSS are Brotli-compressed, repeat visits are 304s), `Load` 436 ms.
+Two things in that HAR were not the site's fault: about 47 of the 64
+requests in his browser's Network tab were his own coupon extension
+injecting scripts (autoCouponUI, hotelScrap, affiliateTracker, …) into
+every page, and one 5.6 s stall was the 0.4 kB `site.webmanifest`
+waiting on the host — it loads after everything else and blocks
+nothing. What was fixed in the repo (2026-12-27 perf pass):
+
+- Hero image: `fields.jpg` (193 kB) → `fields.webp` (120 kB, q70) via
+  CSS `image-set`, JPEG as fallback; preloaded with
+  `fetchpriority="high"` so it starts with the HTML instead of after
+  the CSS parses. Verified: the WebP loads, the JPEG doesn't.
+- Admin portal split out with `React.lazy` — its 17.8 kB chunk loads
+  only on `#/admin`; the public page never downloads it.
+- Dropped the unused Fraunces 700 import (600 is used by the admin).
+- Gallery images already `loading="lazy"`; fonts already subsetted
+  (only the used weights/subsets download — the Devanagari/Oriya 400s
+  load because the language switcher labels render in those scripts).
+
+After the pass, a clean headless load is 12 requests / 652 kB decoded,
+`Load` ~380 ms, zero console errors. The live site serves an older
+build (its JS hash differs from the current `dist/`), so these gains
+reach `www.rautiasamaj.in` on the next push, if the host auto-deploys
+on push to `main`.
 
 ## Run it
 
@@ -83,10 +112,11 @@ The public site follows the Oui Will language (see `DESIGN.md`): monochrome
 footer), a full-screen pinned hero with the village illustration as its
 background and a bold **Rautia People** headline, serif section titles,
 word-by-word lead reveals on scroll, and text-link calls to action — no
-filled buttons, no glass pills. The black footer carries a hand-drawn
-Odisha skyline in gold line art (`src/components/OdishaSkyline.tsx`):
-the Jagannath shikhara, a tiered shrine, the Dhauli stupa, the
-Mukteswara torana arch, the Konark wheel and a tiered temple, under the
-sun and the waves. The admin portal keeps the warm-paper
+filled buttons, no glass pills. The black footer carries the Sepak
+Takraw site's Odisha skyline in gold line art
+(`src/components/OdishaSkyline.tsx`, copied from the user's own
+Ordissa-Sepaktraw repo): the Jagannath temple with its waving flag,
+the Dhauli stupa, the Mukteswar torana arch, the Konark wheel and the
+Sun Temple, under the sun and the waves. The admin portal keeps the warm-paper
 Liquid Glass look (Fraunces display type with Inter body, terracotta +
 deep green + gold). Responsive from phone (390px) to desktop.

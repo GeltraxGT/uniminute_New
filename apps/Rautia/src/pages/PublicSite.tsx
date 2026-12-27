@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Reveal from '../components/Reveal';
 import OdishaSkyline from '../components/OdishaSkyline';
 import LogoMark from '../components/LogoMark';
@@ -144,9 +144,11 @@ function LanguageSwitcher({
 
 export default function PublicSite({
   lang,
+  leaving,
   onLangChange,
 }: {
   lang: Lang;
+  leaving: boolean;
   onLangChange: (l: Lang) => void;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -173,33 +175,33 @@ export default function PublicSite({
   /* Header inverts once the hero is behind us; the hero frame morphs
      toward an inset card and the headline drifts up and fades, all
      driven by scroll position. */
-  useEffect(() => {
+  const updateHero = useCallback(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const vh = window.innerHeight;
+    const y = window.scrollY;
+    setSolid(y > vh * 0.85);
+    if (reduced) return;
+    const p = Math.min(1, Math.max(0, y / vh));
+    const frame = frameRef.current;
+    const copy = copyRef.current;
+    const bg = bgRef.current;
+    if (frame) {
+      frame.style.borderRadius = `${p * 24}px`;
+      frame.style.transform = `scale(${1 - p * 0.035})`;
+    }
+    if (copy) {
+      copy.style.opacity = String(Math.max(0, 1 - p * 1.6));
+      copy.style.transform = `translateY(${p * -70}px)`;
+    }
+    if (bg) bg.style.transform = `scale(${1 + p * 0.12})`;
+  }, []);
+
+  useEffect(() => {
     let raf = 0;
-    const update = () => {
-      raf = 0;
-      const vh = window.innerHeight;
-      const y = window.scrollY;
-      setSolid(y > vh * 0.85);
-      if (reduced) return;
-      const p = Math.min(1, Math.max(0, y / vh));
-      const frame = frameRef.current;
-      const copy = copyRef.current;
-      const bg = bgRef.current;
-      if (frame) {
-        frame.style.borderRadius = `${p * 24}px`;
-        frame.style.transform = `scale(${1 - p * 0.035})`;
-      }
-      if (copy) {
-        copy.style.opacity = String(Math.max(0, 1 - p * 1.6));
-        copy.style.transform = `translateY(${p * -70}px)`;
-      }
-      if (bg) bg.style.transform = `scale(${1 + p * 0.12})`;
-    };
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; updateHero(); });
     };
-    update();
+    updateHero();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
@@ -207,20 +209,36 @@ export default function PublicSite({
       window.removeEventListener('resize', onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [updateHero]);
 
-  // Language switch: replay a short GSAP-style fade-and-rise over the
-  // page (transform + opacity only, so it costs nothing to run). Runs
-  // on mount too, as a soft page entrance.
+  // Language switch, part 1 — fade the hero copy out with the page.
+  // (Its opacity is inline, set by updateHero, so CSS alone can't
+  // fade it; this mirrors the .is-leaving rule for the rest.)
+  useEffect(() => {
+    if (!leaving) return;
+    const copy = copyRef.current;
+    if (copy) {
+      copy.style.opacity = '0';
+      copy.style.transform = 'translateY(-10px)';
+    }
+  }, [leaving]);
+
+  // Language switch, part 2 — replay a short GSAP-style fade-and-rise
+  // over the page (transform + opacity only, so it costs nothing to
+  // run), then hand the hero copy back to scroll control. Runs on
+  // mount too, as a soft page entrance.
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
     root.classList.remove('is-switching');
     void root.offsetWidth; // restart the animation
     root.classList.add('is-switching');
-    const id = window.setTimeout(() => root.classList.remove('is-switching'), 700);
+    const id = window.setTimeout(() => {
+      root.classList.remove('is-switching');
+      updateHero();
+    }, 700);
     return () => window.clearTimeout(id);
-  }, [lang]);
+  }, [lang, updateHero]);
 
   const titleWords = t.heroTitle.split(' ');
   const wikiIndex = String(c.sections.length + 1).padStart(2, '0');
@@ -229,10 +247,10 @@ export default function PublicSite({
   const galleryIndex = String(c.sections.length + 4).padStart(2, '0');
 
   return (
-    <div ref={rootRef} className="site-oui">
+    <div ref={rootRef} className={`site-oui${leaving ? ' is-leaving' : ''}`}>
       <header className={`oui-header${solid ? ' is-solid' : ''}`}>
         <div className="wrap oui-header-inner">
-          <a className="oui-wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><LogoMark className="oui-logo" /><span>Rautia.</span></a>
+          <a className="oui-wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span>Rautia.</span></a>
           <nav className={`oui-nav${menuOpen ? ' open' : ''}`} aria-label="Sections">
             <a href="#history" onClick={() => setMenuOpen(false)}>{t.navHistory}</a>
             <a href="#lives" onClick={() => setMenuOpen(false)}>{t.navLives}</a>
@@ -441,9 +459,11 @@ export default function PublicSite({
       </main>
 
       <footer className="oui-footer">
-        {/* Odisha touch: a hand-drawn skyline of the state's temples and
-            monuments — Jagannath, Dhauli, the torana arch, the Konark
-            wheel — in gold line art across the top of the footer. */}
+        {/* Odisha touch: the Sepak Takraw site's skyline (see
+            OdishaSkyline.tsx) — Jagannath, Dhauli, the torana arch,
+            the Konark wheel — in gold line art across the top of
+            the footer. The flag waves, the wheel and sun turn, the
+            waves drift. */}
         <div className="oui-footer-skyline">
           <Reveal>
             <OdishaSkyline />

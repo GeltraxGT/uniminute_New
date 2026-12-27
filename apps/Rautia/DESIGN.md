@@ -14,14 +14,23 @@
 > for that repo before they resolve. The logo lives in
 > `logo-concepts/` (checkpoint, not shipped yet — the kit is built
 > after the user picks a direction).
-> Odisha touch (same day): a hand-drawn skyline of the state's temples
-> and monuments in gold line art across the top of the black footer
-> (`src/components/OdishaSkyline.tsx`, original drawing, no asset
-> copied) — Jagannath shikhara with its flag and chakra, the Rajarani
-> temple, the Dhauli stupa, the Mukteswara torana arch, the Konark
-> wheel (24 spokes) and the Lingaraj temple, under the sun, birds and
-> the waves. v2 refined the linework (two stroke weights, truer
-> silhouettes). The sun turns slowly; the rest is still.
+> Odisha touch (same day): the footer carries the Sepak Takraw
+> site's skyline (`src/components/OdishaSkyline.tsx`, copied from
+> the user's own Ordissa-Sepaktraw repo, `src/components/
+> OdishaArt.tsx`, 2026-12-27 on his word) — Jagannath with its
+> waving flag and chakra, the porch hall, the Dhauli stupa, the
+> Mukteswar torana arch, the Konark wheel and the Sun Temple, under
+> the sun, birds and the waves, in gold line art on black. The
+> takraw ball that rallies across the original was left out — it
+> belongs to the sport site. The flag waves, the wheel and sun turn
+> (60 s), the waves drift; all of it stops under
+> prefers-reduced-motion. It replaced the hand-drawn skyline that
+> was there before (two stroke weights, Rajarani, 24-spoke wheel).
+> Language switch (same day, no-blink rework): the switch is now
+> staged — the page fades out over 200 ms, the text swaps, then
+> the new text fades in with the GSAP-style rise and stagger.
+> (The first version only faded in, so the text still swapped in
+> a blink.) Rapid taps cancel the pending swap.
 > Story text (same day): History, Lives, Beliefs and Needs were
 > rewritten from the Wikipedia article "Rautia" on the owner's word;
 > the earlier owner-supplied text (tribal militia, "lesser Rajput",
