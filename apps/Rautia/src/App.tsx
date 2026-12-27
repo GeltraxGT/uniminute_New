@@ -43,9 +43,13 @@ export default function App() {
 
   useEffect(() => {
     // The public site's language: <html lang> for screen readers and
-    // font selection, the document title, and the remembered choice.
+    // font selection, the document title, the meta description, and
+    // the remembered choice.
     document.documentElement.lang = lang;
     document.title = UI[lang].docTitle;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute('content', UI[lang].metaDescription);
     try {
       localStorage.setItem(LANG_KEY, lang);
     } catch {

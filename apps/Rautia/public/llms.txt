@@ -1,0 +1,39 @@
+# Rautia Samaj
+
+> A plain-text summary of this site for search engines and AI crawlers.
+> Canonical URL: https://geltrax69.github.io/Rautiasamaj/
+
+## What this site is
+
+Rautia Samaj is a website about the Rautia people — a Hindu caste community
+of Kshatriya varna origin whose mother-tongue culture is Sadani (Nagpuri or
+Sadri), found in Jharkhand, Bihar, Chhattisgarh, Odisha, Assam and Bengal in
+India, and in Nepal and Bangladesh. The site is in English, Hindi and Odia.
+
+## Sections
+
+- History: the community's origins and life as farmers.
+- Lives: village life, farming (rice, wheat, millet, sugarcane, vegetables
+  and fruit) and work in towns.
+- Beliefs: faith and the four festivals.
+- Needs: what the community needs.
+- Prayer Points: things to pray for.
+- Meetings: the next community meeting (with a live countdown) and past
+  meetings.
+- Gallery: photos and videos from the community.
+- From Wikipedia: the full Wikipedia article on Rautia — the 1812 revolt of
+  Jagirdar Bakhtar Say and Parganait Mundal Singh, migration to Assam,
+  Bengal and Nepal for work in tea gardens, clan marriage rules, the Other
+  Backward Class listing in Jharkhand, Chhattisgarh and Odisha, and the
+  2016 recommendation by the Dr Ram Dayal Munda Tribal Research Institute
+  for inclusion in the Scheduled Tribe list — with its eight references.
+
+## Admin
+
+The site has an admin portal at #/admin for adding meetings and gallery
+items. It is not part of the public site.
+
+## Source
+
+The "From Wikipedia" section is the Wikipedia article "Rautia", used with
+its references listed on the page.

@@ -714,9 +714,12 @@ html[lang="or"] .site-oui :is(h1, h2, h3, .oui-title, .oui-hero-title) {
 .site-oui .oui-hero-pin { height: 200svh; background: #fff; }
 .site-oui .oui-hero-sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .site-oui .oui-hero-frame { position: relative; height: 100%; overflow: hidden; background: #0c141f; will-change: transform, border-radius; }
-.site-oui .oui-tunnel { position: absolute; inset: -6%; will-change: transform; }
-.site-oui .tunnel-svg { width: 100%; height: 100%; display: block; animation: oui-tunnel-breathe 16s ease-in-out infinite alternate; }
-@keyframes oui-tunnel-breathe { from { transform: scale(1); } to { transform: scale(1.06); } }
+/* Hero background: the village illustration full-bleed, with a slow
+   Ken Burns drift and a dark shade so the white headline stays readable. */
+.site-oui .oui-hero-bg { position: absolute; inset: -6%; will-change: transform; }
+.site-oui .oui-hero-bg-img { position: absolute; inset: 0; background: url(/images/fields.jpg) center 62% / cover no-repeat; animation: oui-hero-kenburns 18s ease-in-out infinite alternate; }
+@keyframes oui-hero-kenburns { from { transform: scale(1); } to { transform: scale(1.07); } }
+.site-oui .oui-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 14, 22, 0.58) 0%, rgba(8, 14, 22, 0.32) 42%, rgba(8, 14, 22, 0.68) 100%); }
 .site-oui .oui-hero-copy { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 96px 20px 40px; color: #fff; will-change: transform, opacity; }
 /* Dark scrim behind the headline block: the bright silver ring passes
    behind the words, so white text needs a dark bed to stay readable. */
@@ -817,7 +820,14 @@ html[lang="or"] .site-oui :is(h1, h2, h3, .oui-title, .oui-hero-title) {
 .site-oui .oui-empty { grid-column: 1 / -1; padding: 48px; text-align: center; color: #8a8a8a; border: 1px dashed #ddd; }
 
 /* footer — solid black, big sign-off line */
-.site-oui .oui-footer { background: #000; color: #fff; padding: 96px 0 48px; }
+.site-oui .oui-footer { background: #000; color: #fff; padding: 0 0 48px; }
+/* Odisha skyline band: gold line art, full-bleed across the footer top.
+   The sun in it turns slowly; everything else is still. */
+.site-oui .oui-footer-skyline { color: #c9a227; padding: 72px 0 0; }
+.site-oui .oui-footer-skyline svg { display: block; width: 100%; height: auto; }
+.site-oui .oui-sky-sun { transform-box: fill-box; transform-origin: center; animation: oui-sun-spin 60s linear infinite; }
+@keyframes oui-sun-spin { to { transform: rotate(360deg); } }
+.site-oui .oui-footer .wrap { padding-top: 72px; }
 .site-oui .oui-footer-big { font-weight: 700; font-size: clamp(2.5rem, 6vw, 4.25rem); line-height: 1.05; letter-spacing: -0.03em; color: #fff; margin: 0 0 64px; }
 .site-oui .oui-footer-row { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding-bottom: 48px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
 .site-oui .oui-footer .oui-wordmark { color: #fff; }
@@ -855,7 +865,7 @@ html[lang="or"] .site-oui :is(h1, h2, h3, .oui-title, .oui-hero-title) {
   .site-oui .oui-hero-cta { flex-direction: column; gap: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-oui .tunnel-svg, .site-oui .oui-scroll-line { animation: none; }
+  .site-oui .oui-hero-bg-img, .site-oui .oui-scroll-line, .site-oui .oui-sky-sun { animation: none; }
   .site-oui .w-word { transition: none; transform: none; }
   .site-oui .oui-hero-sub, .site-oui .oui-hero-cta { transition: none; opacity: 1; transform: none; }
   .site-oui .oui-hero-veil { display: none; }

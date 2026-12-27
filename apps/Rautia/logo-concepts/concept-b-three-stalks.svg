@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Rautia Samaj logo concept B — Three stalks">
+  <!-- Concept B — "Three stalks" (pictorial).
+       Three rice stalks of different heights standing together on one
+       shared ground line, with the sun above: the clans, the harvest,
+       one community. Black first, per the logo skill. -->
+  <circle cx="128" cy="46" r="18" fill="#111111" />
+  <rect x="72" y="92" width="22" height="108" rx="11" fill="#111111" />
+  <rect x="117" y="62" width="22" height="138" rx="11" fill="#111111" />
+  <rect x="162" y="92" width="22" height="108" rx="11" fill="#111111" />
+  <rect x="52" y="200" width="152" height="20" rx="10" fill="#111111" />
+</svg>

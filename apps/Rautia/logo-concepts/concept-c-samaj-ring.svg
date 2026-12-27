@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Rautia Samaj logo concept C — Samaj ring">
+  <!-- Concept C — "Samaj ring" (abstract symbol).
+       One unbroken ring — the community — holding three people inside
+       it: the clans gathered, no one outside. Black first, per the
+       logo skill. -->
+  <circle cx="128" cy="128" r="80" fill="none" stroke="#111111" stroke-width="22" />
+  <circle cx="128" cy="90" r="15" fill="#111111" />
+  <circle cx="96" cy="150" r="15" fill="#111111" />
+  <circle cx="160" cy="150" r="15" fill="#111111" />
+</svg>

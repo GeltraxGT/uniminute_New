@@ -60,6 +60,7 @@ export type UiStrings = {
   footerNote: string;
   language: string;
   docTitle: string;
+  metaDescription: string;
   scrollExplore: string;
   wikiTitle: string;
   wikiNote: string;
@@ -115,6 +116,8 @@ export const UI: Record<Lang, UiStrings> = {
       'Images on this site are illustrations, not photographs of named people. The story text was supplied by the site owner.',
     language: 'Language',
     docTitle: 'Rautia — The Rautia People, History & Community',
+    metaDescription:
+      'The Rautia people of Bangladesh and northeast India — their history, lives, beliefs, needs, meetings and community.',
     scrollExplore: 'Scroll to Explore',
     wikiTitle: 'From Wikipedia',
     wikiNote: 'Not to be confused with the Raut (caste), a community of Chhattisgarh.',
@@ -196,6 +199,8 @@ export const UI: Record<Lang, UiStrings> = {
       'इस साइट की तस्वीरें चित्र हैं, नामित लोगों की फ़ोटोग्राफ़ नहीं। कहानी का पाठ साइट के मालिक ने दिया है।',
     language: 'भाषा',
     docTitle: 'रौतिया — रौतिया लोग, इतिहास और समुदाय',
+    metaDescription:
+      'बांग्लादेश और पूर्वोत्तर भारत के रौतिया लोग — उनका इतिहास, जीवन, मान्यताएँ, आवश्यकताएँ, सभाएँ और समुदाय।',
     scrollExplore: 'नीचे देखें',
     wikiTitle: 'विकिपीडिया से',
     wikiNote: 'रौत (जाति) से भ्रमित न हों, जो छत्तीसगढ़ का एक समुदाय है।',
@@ -277,6 +282,8 @@ export const UI: Record<Lang, UiStrings> = {
       'ଏହି ସାଇଟ୍‌ର ଚିତ୍ରଗୁଡ଼ିକ ଚିତ୍ରାଙ୍କନ, ନାମିତ ଲୋକଙ୍କ ଫଟୋଗ୍ରାଫ୍ ନୁହେଁ। କାହାଣୀର ପାଠ ସାଇଟ୍ ମାଲିକଙ୍କ ଦ୍ୱାରା ଦିଆଯାଇଛି।',
     language: 'ଭାଷା',
     docTitle: 'ରାଉତିଆ — ରାଉତିଆ ଲୋକ, ଇତିହାସ ଏବଂ ସମୁଦାୟ',
+    metaDescription:
+      'ବାଂଲାଦେଶ ଏବଂ ଉତ୍ତର-ପୂର୍ବ ଭାରତର ରାଉତିଆ ଲୋକ — ସେମାନଙ୍କ ଇତିହାସ, ଜୀବନ, ବିଶ୍ୱାସ, ଆବଶ୍ୟକତା, ସଭା ଏବଂ ସମୁଦାୟ।',
     scrollExplore: 'ତଳକୁ ଦେଖନ୍ତୁ',
     wikiTitle: 'ଉଇକିପିଡ଼ିଆରୁ',
     wikiNote: 'ରାଉତ (ଜାତି) ସହିତ ଦ୍ୱନ୍ଦ୍ୱରେ ପଡ଼ନ୍ତୁ ନାହିଁ, ଯାହା ଛତିଶଗଡ଼ର ଏକ ସମୁଦାୟ।',

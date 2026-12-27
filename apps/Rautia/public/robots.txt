@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://geltrax69.github.io/Rautiasamaj/sitemap.xml

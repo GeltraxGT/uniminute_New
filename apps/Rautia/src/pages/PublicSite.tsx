@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Reveal from '../components/Reveal';
+import OdishaSkyline from '../components/OdishaSkyline';
 import { CONTENT, LANGS, LOCALES, UI, type Lang, type UiStrings } from '../i18n';
 import {
   loadMedia,
@@ -40,60 +41,6 @@ function useCountdown(target: string | null) {
     mins: Math.floor(diff / 60000) % 60,
     secs: Math.floor(diff / 1000) % 60,
   };
-}
-
-/* The tunnel: concentric rounded-square rings receding to a vanishing
-   point, with a single metallic ring floating in the centre — the
-   Oui Will showreel's Oura-ring clip, rebuilt as pure SVG so the hero
-   needs no video file. */
-function Tunnel() {
-  const rings = Array.from({ length: 9 }, (_, i) => {
-    const inset = 24 + i * 40;
-    const size = 800 - inset * 2;
-    return (
-      <rect
-        key={i}
-        x={inset}
-        y={inset}
-        width={size}
-        height={size}
-        rx={Math.max(24, 150 - i * 12)}
-        fill="none"
-        stroke="#8fa3b8"
-        strokeOpacity={0.1 + i * 0.025}
-        strokeWidth={14}
-      />
-    );
-  });
-  return (
-    <svg
-      className="tunnel-svg"
-      viewBox="0 0 800 800"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-    >
-      <defs>
-        <radialGradient id="tunnel-bg" cx="50%" cy="46%" r="75%">
-          <stop offset="0%" stopColor="#2b3f55" />
-          <stop offset="55%" stopColor="#1a2839" />
-          <stop offset="100%" stopColor="#0c141f" />
-        </radialGradient>
-        <linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#f2f4f6" />
-          <stop offset="35%" stopColor="#9aa7b4" />
-          <stop offset="60%" stopColor="#e8ecf0" />
-          <stop offset="100%" stopColor="#6b7a89" />
-        </linearGradient>
-      </defs>
-      <rect width="800" height="800" fill="url(#tunnel-bg)" />
-      {rings}
-      <circle cx="400" cy="430" r="52" fill="none" stroke="#c7d2dc" strokeOpacity="0.35" strokeWidth="10" />
-      <circle cx="400" cy="465" r="132" fill="none" stroke="url(#metal)" strokeWidth="26" />
-      <circle cx="400" cy="465" r="132" fill="none" stroke="#ffffff" strokeOpacity="0.25" strokeWidth="26" strokeDasharray="4 10" />
-      <circle cx="400" cy="597" r="11" fill="#3fae5a" />
-      <circle cx="400" cy="597" r="20" fill="none" stroke="#3fae5a" strokeOpacity="0.5" strokeWidth="2" />
-    </svg>
-  );
 }
 
 /* Words start light grey and turn black one by one as the paragraph
@@ -214,7 +161,7 @@ export default function PublicSite({
 
   const frameRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
-  const tunnelRef = useRef<HTMLDivElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setLoaded(true), 80);
@@ -236,7 +183,7 @@ export default function PublicSite({
       const p = Math.min(1, Math.max(0, y / vh));
       const frame = frameRef.current;
       const copy = copyRef.current;
-      const tunnel = tunnelRef.current;
+      const bg = bgRef.current;
       if (frame) {
         frame.style.borderRadius = `${p * 24}px`;
         frame.style.transform = `scale(${1 - p * 0.035})`;
@@ -245,7 +192,7 @@ export default function PublicSite({
         copy.style.opacity = String(Math.max(0, 1 - p * 1.6));
         copy.style.transform = `translateY(${p * -70}px)`;
       }
-      if (tunnel) tunnel.style.transform = `scale(${1 + p * 0.12})`;
+      if (bg) bg.style.transform = `scale(${1 + p * 0.12})`;
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -294,12 +241,13 @@ export default function PublicSite({
       </header>
 
       <main>
-        {/* Pinned hero: the tunnel + bold headline, two viewports tall. */}
+        {/* Pinned hero: the village photo + bold headline, two viewports tall. */}
         <section className="oui-hero-pin">
           <div className="oui-hero-sticky">
             <div ref={frameRef} className={`oui-hero-frame${loaded ? ' is-loaded' : ''}`}>
-              <div ref={tunnelRef} className="oui-tunnel">
-                <Tunnel />
+              <div ref={bgRef} className="oui-hero-bg" aria-hidden="true">
+                <div className="oui-hero-bg-img" />
+                <div className="oui-hero-shade" />
               </div>
               <div ref={copyRef} className="oui-hero-copy">
                 <h1 className="oui-hero-title" aria-label={t.heroTitle}>
@@ -348,14 +296,6 @@ export default function PublicSite({
                   ))}
                 </div>
               </Reveal>
-              {s.id === 'history' && (
-                <Reveal delay={80}>
-                  <figure className="oui-figure">
-                    <img src="/images/fields.jpg" alt={t.heroCaption} />
-                    <figcaption>{t.heroCaption}</figcaption>
-                  </figure>
-                </Reveal>
-              )}
               {s.id === 'beliefs' && (
                 <Reveal delay={80}>
                   <div className="oui-festivals">
@@ -502,6 +442,14 @@ export default function PublicSite({
       </main>
 
       <footer className="oui-footer">
+        {/* Odisha touch: a hand-drawn skyline of the state's temples and
+            monuments — Jagannath, Dhauli, the torana arch, the Konark
+            wheel — in gold line art across the top of the footer. */}
+        <div className="oui-footer-skyline">
+          <Reveal>
+            <OdishaSkyline />
+          </Reveal>
+        </div>
         <div className="wrap">
           <p className="oui-footer-big">{t.heroTitle}</p>
           <div className="oui-footer-row">

@@ -4,6 +4,20 @@ A website about the Rautia people — their history, lives, beliefs and
 needs — plus the community meetings, with an admin portal to keep them
 up to date. React + Vite + TypeScript, frontend only.
 
+## SEO
+
+Per the claude-seo skill (technical + schema + sitemap + hreflang + GEO):
+`index.html` carries the canonical URL, Open Graph and Twitter cards
+(using the fields illustration as the share image), theme colour and a
+JSON-LD `Organization` + `WebSite` block; `public/robots.txt` and
+`public/sitemap.xml` exist; `public/llms.txt` summarises the site for AI
+crawlers; the meta description updates with the language. All canonical
+and share URLs point at `https://geltrax69.github.io/Rautiasamaj/` —
+GitHub Pages must be turned on for `Geltrax69/Rautiasamaj` before those
+resolve. True `hreflang` is not wired yet: the site is one URL with the
+language in localStorage, so there are no per-language URLs to point
+hreflang at — that needs a routing change if he wants it.
+
 ## Run it
 
 ```bash
@@ -68,9 +82,13 @@ and uploads are saved in the browser (localStorage). To go live:
 
 The public site follows the Oui Will language (see `DESIGN.md`): monochrome
 (white `#FFFFFF`, ink `#111111`, grey `#8A8A8A`, hairlines `#E5E5E5`, black
-footer), a full-screen pinned hero with a tunnel of concentric rings and a
-bold **Rautia People** headline, serif section titles, word-by-word lead
-reveals on scroll, and text-link calls to action — no filled buttons, no
-glass pills. The admin portal keeps the warm-paper Liquid Glass look
-(Fraunces display type with Inter body, terracotta + deep green + gold).
-Responsive from phone (390px) to desktop.
+footer), a full-screen pinned hero with the village illustration as its
+background and a bold **Rautia People** headline, serif section titles,
+word-by-word lead reveals on scroll, and text-link calls to action — no
+filled buttons, no glass pills. The black footer carries a hand-drawn
+Odisha skyline in gold line art (`src/components/OdishaSkyline.tsx`):
+the Jagannath shikhara, a tiered shrine, the Dhauli stupa, the
+Mukteswara torana arch, the Konark wheel and a tiered temple, under the
+sun and the waves. The admin portal keeps the warm-paper
+Liquid Glass look (Fraunces display type with Inter body, terracotta +
+deep green + gold). Responsive from phone (390px) to desktop.
