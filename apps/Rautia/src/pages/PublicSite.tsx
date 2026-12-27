@@ -87,11 +87,11 @@ function Tunnel() {
       </defs>
       <rect width="800" height="800" fill="url(#tunnel-bg)" />
       {rings}
-      <circle cx="400" cy="392" r="58" fill="none" stroke="#c7d2dc" strokeOpacity="0.35" strokeWidth="10" />
-      <circle cx="400" cy="420" r="148" fill="none" stroke="url(#metal)" strokeWidth="26" />
-      <circle cx="400" cy="420" r="148" fill="none" stroke="#ffffff" strokeOpacity="0.25" strokeWidth="26" strokeDasharray="4 10" />
-      <circle cx="400" cy="568" r="11" fill="#3fae5a" />
-      <circle cx="400" cy="568" r="20" fill="none" stroke="#3fae5a" strokeOpacity="0.5" strokeWidth="2" />
+      <circle cx="400" cy="430" r="52" fill="none" stroke="#c7d2dc" strokeOpacity="0.35" strokeWidth="10" />
+      <circle cx="400" cy="465" r="132" fill="none" stroke="url(#metal)" strokeWidth="26" />
+      <circle cx="400" cy="465" r="132" fill="none" stroke="#ffffff" strokeOpacity="0.25" strokeWidth="26" strokeDasharray="4 10" />
+      <circle cx="400" cy="597" r="11" fill="#3fae5a" />
+      <circle cx="400" cy="597" r="20" fill="none" stroke="#3fae5a" strokeOpacity="0.5" strokeWidth="2" />
     </svg>
   );
 }
@@ -381,11 +381,21 @@ export default function PublicSite({
             <Reveal>
               <p className="oui-eyebrow">{wikiIndex}</p>
               <h2 className="oui-title">{t.wikiTitle}</h2>
-              <WordReveal text={t.wikiLead} className="oui-lead" />
+              <p className="oui-wiki-note">{t.wikiNote}</p>
+              <div className="oui-wiki-facts">
+                {t.wikiFacts.map((f) => (
+                  <div className="oui-wiki-fact" key={f.label}>
+                    <div className="k">{f.label}</div>
+                    <div className="v">{f.value}</div>
+                  </div>
+                ))}
+              </div>
+              <p className="oui-wiki-intro">{t.wikiIntro}</p>
               <div className="oui-wiki-grid">
                 <div>
                   <h3>{t.wikiHistoryHead}</h3>
-                  <p>{t.wikiHistory}</p>
+                  <p>{t.wikiHistoryA}</p>
+                  <p>{t.wikiHistoryB}</p>
                 </div>
                 <div>
                   <h3>{t.wikiPresentHead}</h3>
@@ -393,9 +403,19 @@ export default function PublicSite({
                 </div>
                 <div>
                   <h3>{t.wikiClassHead}</h3>
-                  <p>{t.wikiClass}</p>
+                  <p>{t.wikiClassA}</p>
+                  <p>{t.wikiClassB}</p>
                 </div>
               </div>
+              <div className="oui-wiki-refs">
+                <h3>{t.wikiRefsHead}</h3>
+                <ol>
+                  {t.wikiRefs.map((r, i) => (
+                    <li key={i}>{r}</li>
+                  ))}
+                </ol>
+              </div>
+              <p className="oui-source">{t.wikiCategories}</p>
               <p className="oui-source">{t.wikiSource}</p>
             </Reveal>
           </div>

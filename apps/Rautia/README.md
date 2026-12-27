@@ -27,9 +27,13 @@ typed them, in every language. The admin portal itself stays in English.
   Needs, Prayer Points, the next meeting with a live countdown, past
   meetings, and a photo/video gallery. The story text was supplied by
   the site owner; the two images are illustrations, not photographs of
-  named people. A short **From Wikipedia** section adds the 1812 revolt,
-  the tea-garden migration, clan marriage rules and the OBC / ST-list
-  classification, in all three languages.
+  named people. A **From Wikipedia** section carries the full Wikipedia
+  article as given — the Raut (caste) note, the Religions / Languages /
+  Country / Original state facts, the introduction, History (1812 revolt
+  and the tea-garden migration), Present circumstances (clan marriage
+  rules), Official classification (OBC listing and the 2016 ST-list
+  recommendation), the eight references and the categories — in all
+  three languages.
 - **Admin portal** — passcode gate, dashboard (next meeting, counts),
   Meetings (add / edit / delete: title, date & time, location, what was
   spoken about, what the next meeting can talk about, attach photos),
