@@ -1,5 +1,11 @@
 # DESIGN.md — Rautia
 
+> **2026-12-27 — the public site was restyled to the Oui Will language**
+> (monochrome, pinned tunnel hero, serif section titles, text-link CTAs,
+> word-by-word lead reveals, black footer). The warm-paper / Liquid Glass
+> world below now describes the **admin portal only**, which kept it.
+> Public-site rules live in the `.site-oui` block of `src/index.css`.
+
 World: warm paper seen through Apple Liquid Glass. A community record,
 read in daylight — the ground is paper (#F7F3EA), the ink is warm black,
 and the accents are terracotta (#B4552D), deep green (#2E4B3A) and a gold

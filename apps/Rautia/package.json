@@ -12,6 +12,8 @@
   "dependencies": {
     "@fontsource/fraunces": "^5.3.1",
     "@fontsource/inter": "^5.3.1",
+    "@fontsource/noto-sans-devanagari": "^6.0.0",
+    "@fontsource/noto-sans-oriya": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

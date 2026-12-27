@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import PublicSite from './pages/PublicSite';
 import Admin from './pages/Admin';
+import { UI, type Lang } from './i18n';
 
 // Hash routing so the site works from any static host with no rewrites:
 //   #/        public site
@@ -9,8 +10,21 @@ function route(): 'site' | 'admin' {
   return window.location.hash.startsWith('#/admin') ? 'admin' : 'site';
 }
 
+const LANG_KEY = 'rautia-lang';
+
+function initialLang(): Lang {
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'hi' || saved === 'or') return saved;
+  } catch {
+    // Private mode / storage blocked — fall back to English.
+  }
+  return 'en';
+}
+
 export default function App() {
   const [page, setPage] = useState(route);
+  const [lang, setLang] = useState<Lang>(initialLang);
 
   useEffect(() => {
     // Only reset the scroll when the ROUTE changes (#/ <-> #/admin).
@@ -27,5 +41,21 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  return page === 'admin' ? <Admin /> : <PublicSite />;
+  useEffect(() => {
+    // The public site's language: <html lang> for screen readers and
+    // font selection, the document title, and the remembered choice.
+    document.documentElement.lang = lang;
+    document.title = UI[lang].docTitle;
+    try {
+      localStorage.setItem(LANG_KEY, lang);
+    } catch {
+      // Storage blocked — the choice just lasts for this visit.
+    }
+  }, [lang]);
+
+  return page === 'admin' ? (
+    <Admin />
+  ) : (
+    <PublicSite lang={lang} onLangChange={setLang} />
+  );
 }

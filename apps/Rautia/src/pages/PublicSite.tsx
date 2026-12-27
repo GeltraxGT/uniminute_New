@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Reveal from '../components/Reveal';
-import { IconArrow, IconCalendar, IconPin } from '../components/icons';
-import { FACTS, FESTIVALS, PRAYER_POINTS, SECTIONS } from '../data/content';
+import { CONTENT, LANGS, LOCALES, UI, type Lang, type UiStrings } from '../i18n';
 import {
   loadMedia,
   loadMeetings,
@@ -10,8 +9,8 @@ import {
   type Meeting,
 } from '../services/store';
 
-function fmtDate(iso: string) {
-  return new Date(iso).toLocaleDateString('en-GB', {
+function fmtDate(iso: string, locale: string) {
+  return new Date(iso).toLocaleDateString(locale, {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -19,8 +18,8 @@ function fmtDate(iso: string) {
   });
 }
 
-function fmtTime(iso: string) {
-  return new Date(iso).toLocaleTimeString('en-GB', {
+function fmtTime(iso: string, locale: string) {
+  return new Date(iso).toLocaleTimeString(locale, {
     hour: 'numeric',
     minute: '2-digit',
   });
@@ -43,93 +42,292 @@ function useCountdown(target: string | null) {
   };
 }
 
-function NextCallout({ meeting }: { meeting: Meeting | null }) {
+/* The tunnel: concentric rounded-square rings receding to a vanishing
+   point, with a single metallic ring floating in the centre — the
+   Oui Will showreel's Oura-ring clip, rebuilt as pure SVG so the hero
+   needs no video file. */
+function Tunnel() {
+  const rings = Array.from({ length: 9 }, (_, i) => {
+    const inset = 24 + i * 40;
+    const size = 800 - inset * 2;
+    return (
+      <rect
+        key={i}
+        x={inset}
+        y={inset}
+        width={size}
+        height={size}
+        rx={Math.max(24, 150 - i * 12)}
+        fill="none"
+        stroke="#8fa3b8"
+        strokeOpacity={0.1 + i * 0.025}
+        strokeWidth={14}
+      />
+    );
+  });
+  return (
+    <svg
+      className="tunnel-svg"
+      viewBox="0 0 800 800"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="tunnel-bg" cx="50%" cy="46%" r="75%">
+          <stop offset="0%" stopColor="#2b3f55" />
+          <stop offset="55%" stopColor="#1a2839" />
+          <stop offset="100%" stopColor="#0c141f" />
+        </radialGradient>
+        <linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#f2f4f6" />
+          <stop offset="35%" stopColor="#9aa7b4" />
+          <stop offset="60%" stopColor="#e8ecf0" />
+          <stop offset="100%" stopColor="#6b7a89" />
+        </linearGradient>
+      </defs>
+      <rect width="800" height="800" fill="url(#tunnel-bg)" />
+      {rings}
+      <circle cx="400" cy="392" r="58" fill="none" stroke="#c7d2dc" strokeOpacity="0.35" strokeWidth="10" />
+      <circle cx="400" cy="420" r="148" fill="none" stroke="url(#metal)" strokeWidth="26" />
+      <circle cx="400" cy="420" r="148" fill="none" stroke="#ffffff" strokeOpacity="0.25" strokeWidth="26" strokeDasharray="4 10" />
+      <circle cx="400" cy="568" r="11" fill="#3fae5a" />
+      <circle cx="400" cy="568" r="20" fill="none" stroke="#3fae5a" strokeOpacity="0.5" strokeWidth="2" />
+    </svg>
+  );
+}
+
+/* Words start light grey and turn black one by one as the paragraph
+   travels up the viewport — the Oui Will about-text reveal. */
+function WordReveal({ text, className }: { text: string; className?: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const words = text.split(' ');
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = ref.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const progress = Math.min(1, Math.max(0, (vh * 0.88 - rect.top) / (vh * 0.55)));
+      const active = Math.floor(progress * words.length);
+      el.querySelectorAll('span').forEach((s, i) => {
+        (s as HTMLElement).style.color = i < active ? '#111111' : '#c8c8c8';
+      });
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [text, words.length]);
+  return (
+    <p ref={ref} className={className}>
+      {words.map((w, i) => (
+        <span key={i}>{w} </span>
+      ))}
+    </p>
+  );
+}
+
+function NextCallout({
+  meeting,
+  t,
+  locale,
+}: {
+  meeting: Meeting | null;
+  t: UiStrings;
+  locale: string;
+}) {
   const cd = useCountdown(meeting?.date ?? null);
   if (!meeting || !cd) return null;
   return (
-    <div className="next-callout">
+    <div className="next-callout-dark">
       <div>
-        <div className="label">Next meeting</div>
-        <div className="when">{fmtDate(meeting.date)}</div>
+        <div className="label">{t.nextMeeting}</div>
+        <div className="when">{fmtDate(meeting.date, locale)}</div>
         <div className="meta">
-          {fmtTime(meeting.date)} · {meeting.location}
+          {fmtTime(meeting.date, locale)} · {meeting.location}
         </div>
       </div>
-      <div className="countdown" aria-label="Time until the next meeting">
-        <div className="cd"><b>{cd.days}</b><span>days</span></div>
-        <div className="cd"><b>{String(cd.hours).padStart(2, '0')}</b><span>hrs</span></div>
-        <div className="cd"><b>{String(cd.mins).padStart(2, '0')}</b><span>min</span></div>
-        <div className="cd"><b>{String(cd.secs).padStart(2, '0')}</b><span>sec</span></div>
+      <div className="countdown" aria-label={t.countdownLabel}>
+        <div className="cd"><b>{cd.days}</b><span>{t.days}</span></div>
+        <div className="cd"><b>{String(cd.hours).padStart(2, '0')}</b><span>{t.hrs}</span></div>
+        <div className="cd"><b>{String(cd.mins).padStart(2, '0')}</b><span>{t.min}</span></div>
+        <div className="cd"><b>{String(cd.secs).padStart(2, '0')}</b><span>{t.sec}</span></div>
       </div>
     </div>
   );
 }
 
-export default function PublicSite() {
+function LanguageSwitcher({
+  lang,
+  onLangChange,
+  label,
+}: {
+  lang: Lang;
+  onLangChange: (l: Lang) => void;
+  label: string;
+}) {
+  return (
+    <div className="lang-text" role="group" aria-label={label}>
+      {LANGS.map((l, i) => (
+        <span key={l.code}>
+          {i > 0 && <span className="lang-sep" aria-hidden="true"> · </span>}
+          <button
+            type="button"
+            className={`lang-text-btn${lang === l.code ? ' active' : ''}`}
+            aria-pressed={lang === l.code}
+            onClick={() => onLangChange(l.code)}
+          >
+            {l.label}
+          </button>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export default function PublicSite({
+  lang,
+  onLangChange,
+}: {
+  lang: Lang;
+  onLangChange: (l: Lang) => void;
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const [meetings] = useState(loadMeetings);
   const [media] = useState(loadMedia);
   const next = nextMeeting(meetings);
   const past = pastMeetings(meetings);
+  const t = UI[lang];
+  const c = CONTENT[lang];
+  const locale = LOCALES[lang];
+
+  const frameRef = useRef<HTMLDivElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
+  const tunnelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setLoaded(true), 80);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  /* Header inverts once the hero is behind us; the hero frame morphs
+     toward an inset card and the headline drifts up and fades, all
+     driven by scroll position. */
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      const y = window.scrollY;
+      setSolid(y > vh * 0.85);
+      if (reduced) return;
+      const p = Math.min(1, Math.max(0, y / vh));
+      const frame = frameRef.current;
+      const copy = copyRef.current;
+      const tunnel = tunnelRef.current;
+      if (frame) {
+        frame.style.borderRadius = `${p * 24}px`;
+        frame.style.transform = `scale(${1 - p * 0.035})`;
+      }
+      if (copy) {
+        copy.style.opacity = String(Math.max(0, 1 - p * 1.6));
+        copy.style.transform = `translateY(${p * -70}px)`;
+      }
+      if (tunnel) tunnel.style.transform = `scale(${1 + p * 0.12})`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const titleWords = t.heroTitle.split(' ');
+  const wikiIndex = String(c.sections.length + 1).padStart(2, '0');
+  const prayerIndex = String(c.sections.length + 2).padStart(2, '0');
+  const meetingsIndex = String(c.sections.length + 3).padStart(2, '0');
+  const galleryIndex = String(c.sections.length + 4).padStart(2, '0');
 
   return (
-    <>
-      <header className="topbar glass-nav">
-        <div className="wrap topbar-inner">
-          <a className="wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Rautia<span>.</span></a>
-          <button
-            className="menu-btn"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((v) => !v)}
-          >
-            {menuOpen ? 'Close' : 'Menu'}
-          </button>
-          <nav className={`nav${menuOpen ? ' open' : ''}`} aria-label="Sections">
-            <a className="glass-pill" href="#history" onClick={() => setMenuOpen(false)}>History</a>
-            <a className="glass-pill" href="#lives" onClick={() => setMenuOpen(false)}>Lives</a>
-            <a className="glass-pill" href="#beliefs" onClick={() => setMenuOpen(false)}>Beliefs</a>
-            <a className="glass-pill" href="#needs" onClick={() => setMenuOpen(false)}>Needs</a>
-            <a className="glass-pill" href="#meetings" onClick={() => setMenuOpen(false)}>Meetings</a>
-            <a className="glass-pill" href="#gallery" onClick={() => setMenuOpen(false)}>Gallery</a>
+    <div className="site-oui">
+      <header className={`oui-header${solid ? ' is-solid' : ''}`}>
+        <div className="wrap oui-header-inner">
+          <a className="oui-wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Rautia.</a>
+          <nav className={`oui-nav${menuOpen ? ' open' : ''}`} aria-label="Sections">
+            <a href="#history" onClick={() => setMenuOpen(false)}>{t.navHistory}</a>
+            <a href="#lives" onClick={() => setMenuOpen(false)}>{t.navLives}</a>
+            <a href="#beliefs" onClick={() => setMenuOpen(false)}>{t.navBeliefs}</a>
+            <a href="#needs" onClick={() => setMenuOpen(false)}>{t.navNeeds}</a>
+            <a href="#meetings" onClick={() => setMenuOpen(false)}>{t.navMeetings}</a>
+            <a href="#gallery" onClick={() => setMenuOpen(false)}>{t.navGallery}</a>
           </nav>
+          <div className="oui-header-actions">
+            <LanguageSwitcher lang={lang} onLangChange={onLangChange} label={t.language} />
+            <button
+              className="oui-menu-btn"
+              aria-label={menuOpen ? t.close : t.menu}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              {menuOpen ? t.close : t.menu}
+            </button>
+          </div>
         </div>
       </header>
 
       <main>
-        <section className="hero">
-          <div className="wrap">
-            <div className="hero-grid">
-              <div className="glass-panel hero-copy">
-                <hr className="hero-rule" />
-                <h1>The Rautia people</h1>
-                <p className="standfirst">
-                  Farmers of Bangladesh and northeast India — a people with a
-                  long history, a language of their own, and a village life
-                  that has barely changed in generations.
-                </p>
-                <div className="hero-actions">
-                  <a className="btn btn-primary" href="#history">
-                    Read their story <IconArrow size={16} />
-                  </a>
-                  <a className="btn glass-btn" href="#meetings">
-                    <IconCalendar size={16} /> Next meeting
-                  </a>
+        {/* Pinned hero: the tunnel + bold headline, two viewports tall. */}
+        <section className="oui-hero-pin">
+          <div className="oui-hero-sticky">
+            <div ref={frameRef} className={`oui-hero-frame${loaded ? ' is-loaded' : ''}`}>
+              <div ref={tunnelRef} className="oui-tunnel">
+                <Tunnel />
+              </div>
+              <div ref={copyRef} className="oui-hero-copy">
+                <h1 className="oui-hero-title" aria-label={t.heroTitle}>
+                  {titleWords.map((w, i) => (
+                    <span className="w-line" key={i} aria-hidden="true">
+                      <span className="w-word" style={{ transitionDelay: `${250 + i * 110}ms` }}>{w}</span>
+                    </span>
+                  ))}
+                </h1>
+                <p className="oui-hero-sub">{t.heroStandfirst}</p>
+                <div className="oui-hero-cta">
+                  <a href="#history">{t.readStory} <span aria-hidden="true">→</span></a>
+                  <a href="#meetings">{t.nextMeeting} <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
-              <figure className="hero-media">
-                <img src="/images/fields.jpg" alt="Illustration of rice and millet fields at harvest in rural Bangladesh" />
-                <figcaption>Rice and millet fields at harvest — illustration</figcaption>
-              </figure>
+              <div className="oui-scroll-hint">
+                <span>{t.scrollExplore}</span>
+                <span className="oui-scroll-line" aria-hidden="true" />
+              </div>
+              <div className="oui-hero-veil" aria-hidden="true" />
             </div>
-            <NextCallout meeting={next} />
           </div>
         </section>
 
-        <div className="facts">
-          <div className="wrap facts-grid glass-panel">
-            {FACTS.map((f) => (
-              <div className="fact" key={f.label}>
+        <div className="oui-facts">
+          <div className="wrap oui-facts-grid">
+            {c.facts.map((f) => (
+              <div className="oui-fact" key={f.label}>
                 <div className="k">{f.label}</div>
                 <div className="v">{f.value}</div>
               </div>
@@ -137,35 +335,39 @@ export default function PublicSite() {
           </div>
         </div>
 
-        {SECTIONS.map((s, i) => (
-          <section className="section" id={s.id} key={s.id}>
+        {c.sections.map((s, i) => (
+          <section className="oui-section" id={s.id} key={s.id}>
             <div className="wrap">
               <Reveal>
-                <div className="glass-panel section-panel">
-                  <div className="section-head">
-                    <h2>{s.title}</h2>
-                    <span className="index">{String(i + 1).padStart(2, '0')}</span>
-                  </div>
-                  <p className="lead">{s.lead}</p>
+                <p className="oui-eyebrow">{String(i + 1).padStart(2, '0')}</p>
+                <h2 className="oui-title">{s.title}</h2>
+                <WordReveal text={s.lead} className="oui-lead" />
+                <div className="oui-body">
                   {s.paragraphs.map((p, j) => (
                     <p key={j}>{p}</p>
                   ))}
                 </div>
               </Reveal>
+              {s.id === 'history' && (
+                <Reveal delay={80}>
+                  <figure className="oui-figure">
+                    <img src="/images/fields.jpg" alt={t.heroCaption} />
+                    <figcaption>{t.heroCaption}</figcaption>
+                  </figure>
+                </Reveal>
+              )}
               {s.id === 'beliefs' && (
                 <Reveal delay={80}>
-                  <div className="glass-panel festival-panel">
-                    <div className="festival-list">
-                      {FESTIVALS.map((f) => (
-                        <div className="festival-row" key={f.name}>
-                          <h3>{f.name}</h3>
-                          <p>{f.note}</p>
-                        </div>
-                      ))}
-                    </div>
-                    <figure className="festival-figure">
-                      <img src="/images/diwali.jpg" alt="Illustration of clay oil lamps glowing at dusk for Diwali" />
-                      <figcaption>Diwali, the festival of lights — illustration</figcaption>
+                  <div className="oui-festivals">
+                    {c.festivals.map((f) => (
+                      <div className="oui-festival-row" key={f.name}>
+                        <h3>{f.name}</h3>
+                        <p>{f.note}</p>
+                      </div>
+                    ))}
+                    <figure className="oui-figure">
+                      <img src="/images/diwali.jpg" alt={t.diwaliCaption} />
+                      <figcaption>{t.diwaliCaption}</figcaption>
                     </figure>
                   </div>
                 </Reveal>
@@ -174,88 +376,97 @@ export default function PublicSite() {
           </section>
         ))}
 
-        <section className="section" id="prayer">
+        <section className="oui-section" id="wikipedia">
           <div className="wrap">
             <Reveal>
-              <div className="glass-panel prayer-panel">
-                <div className="section-head">
-                  <h2>Prayer Points</h2>
-                  <span className="index">05</span>
+              <p className="oui-eyebrow">{wikiIndex}</p>
+              <h2 className="oui-title">{t.wikiTitle}</h2>
+              <WordReveal text={t.wikiLead} className="oui-lead" />
+              <div className="oui-wiki-grid">
+                <div>
+                  <h3>{t.wikiHistoryHead}</h3>
+                  <p>{t.wikiHistory}</p>
                 </div>
-                <ul className="prayer-list">
-                  {PRAYER_POINTS.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
+                <div>
+                  <h3>{t.wikiPresentHead}</h3>
+                  <p>{t.wikiPresent}</p>
+                </div>
+                <div>
+                  <h3>{t.wikiClassHead}</h3>
+                  <p>{t.wikiClass}</p>
+                </div>
               </div>
+              <p className="oui-source">{t.wikiSource}</p>
             </Reveal>
           </div>
         </section>
 
-        <section className="section" id="meetings">
+        <section className="oui-section" id="prayer">
           <div className="wrap">
             <Reveal>
-              <div className="glass-panel section-panel">
-                <div className="section-head">
-                  <h2>Meetings</h2>
-                  <span className="index">06</span>
-                </div>
-              {next ? (
-                <div className="meeting-feature glass-panel-strong">
-                  <span className="badge badge-next">Next meeting</span>
+              <p className="oui-eyebrow">{prayerIndex}</p>
+              <h2 className="oui-title">{t.prayerTitle}</h2>
+              <ul className="oui-prayer-list">
+                {c.prayerPoints.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+
+        <section className="oui-dark" id="meetings">
+          <div className="wrap">
+            <Reveal>
+              <p className="oui-eyebrow oui-eyebrow-dark">{meetingsIndex}</p>
+              <h2 className="oui-title oui-title-dark">{t.meetingsTitle}</h2>
+              <NextCallout meeting={next} t={t} locale={locale} />
+              {next && (
+                <div className="oui-next-detail">
                   <h3>{next.title}</h3>
-                  <div className="date-line">
-                    <span><b>{fmtDate(next.date)}</b> · {fmtTime(next.date)}</span>
-                    <span><IconPin size={14} /> {next.location}</span>
-                  </div>
-                  <p style={{ marginTop: 14 }}>{next.summary}</p>
-                  {next.nextTopics.length > 0 && (
-                    <>
-                      <div className="topics-head">What we can talk about</div>
-                      <ul className="topics">
-                        {next.nextTopics.map((t) => (
-                          <li key={t}>{t}</li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
+                  <p>{next.summary}</p>
                 </div>
-              ) : (
-                <div className="empty-state">No meeting is scheduled yet. Check back soon.</div>
+              )}
+              {!next && <div className="oui-empty-dark">{t.noMeeting}</div>}
+              {next && next.nextTopics.length > 0 && (
+                <>
+                  <div className="oui-topics-head">{t.topicsHead}</div>
+                  <ul className="oui-topics">
+                    {next.nextTopics.map((topic) => (
+                      <li key={topic}>{topic}</li>
+                    ))}
+                  </ul>
+                </>
               )}
               {past.length > 0 && (
-                <div className="past-list glass-panel">
+                <div className="oui-past-list">
                   {past.map((m) => (
-                    <article className="past-row" key={m.id}>
-                      <span className="date">{fmtDate(m.date)}</span>
+                    <article className="oui-past-row" key={m.id}>
+                      <span className="date">{fmtDate(m.date, locale)}</span>
                       <div>
                         <h3>{m.title}</h3>
                         <p>{m.summary}</p>
                       </div>
-                      <span className="tag">Past meeting</span>
+                      <span className="tag">{t.pastMeeting}</span>
                     </article>
                   ))}
                 </div>
               )}
-              </div>
             </Reveal>
           </div>
         </section>
 
-        <section className="section" id="gallery">
+        <section className="oui-section" id="gallery">
           <div className="wrap">
             <Reveal>
-              <div className="glass-panel section-panel">
-                <div className="section-head">
-                  <h2>Gallery</h2>
-                  <span className="index">07</span>
-                </div>
-              <div className="gallery">
-                  {media.length === 0 && (
-                    <div className="empty">No photos or videos yet. New ones appear here after each meeting.</div>
-                  )}
-                  {media.map((m) => (
-                    <figure className="glass-panel" key={m.id}>
+              <p className="oui-eyebrow">{galleryIndex}</p>
+              <h2 className="oui-title">{t.galleryTitle}</h2>
+              <div className="oui-gallery">
+                {media.length === 0 && (
+                  <div className="oui-empty">{t.galleryEmpty}</div>
+                )}
+                {media.map((m) => (
+                  <figure key={m.id}>
                     {m.kind === 'video' ? (
                       <video src={m.url} controls preload="metadata" />
                     ) : (
@@ -265,37 +476,27 @@ export default function PublicSite() {
                   </figure>
                 ))}
               </div>
-              </div>
             </Reveal>
           </div>
         </section>
       </main>
 
-      <footer className="footer">
+      <footer className="oui-footer">
         <div className="wrap">
-          <div className="footer-grid">
+          <p className="oui-footer-big">{t.heroTitle}</p>
+          <div className="oui-footer-row">
             <div>
-              <a className="wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Rautia<span>.</span></a>
-              <p style={{ marginTop: 12 }}>
-                A small site about the Rautia people — their history, their
-                lives, their beliefs, and what they need. Meetings and photos
-                are kept up to date after each gathering.
-              </p>
+              <a className="oui-wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Rautia.</a>
+              <p className="oui-footer-about">{t.footerAbout}</p>
             </div>
-            <div>
-              <p>
-                <a href="#meetings">Next meeting</a>
-                <br />
-                <a href="#prayer">Prayer points</a>
-              </p>
+            <div className="oui-footer-links">
+              <a href="#meetings">{t.nextMeeting}</a>
+              <a href="#prayer">{t.prayerTitle}</a>
             </div>
           </div>
-          <p className="note">
-            Images on this site are illustrations, not photographs of named
-            people. The story text was supplied by the site owner.
-          </p>
+          <p className="oui-footer-note">{t.footerNote}</p>
         </div>
       </footer>
-    </>
+    </div>
   );
 }
